@@ -1,8 +1,9 @@
 # Napoleonic Campaign & Chief of Staff
 ## Open Decisions Register
 
-**Version:** 0.1 — high-level brainstorming baseline  
-**Date:** 24 December 2026  
+**Version:** 0.2 — hourly decisions and pacing
+
+**Date:** 25 December 2026
 **Companion:** [Game Design Document](game-design-document.md)
 
 ## 1. How to use this register
@@ -14,6 +15,7 @@ Each item has a stable identifier for use in future specifications and engineeri
 | Status | Meaning |
 |---|---|
 | Open | A decision or investigation is necessary. |
+| Partial | An ADR records the agreed portion. The remaining questions are open. |
 | Provisional | A preferred approach exists but is not final. |
 | Deferred | Not necessary for the initial implementation unless deliberately reprioritized. |
 
@@ -141,19 +143,19 @@ The brainstorming discussion established the design direction, not a full audite
 | AG-05 | Open / Design | Agent tools | Define minimal read/write knowledge and mechanical API tools, public geography, permitted analysis, local scripting interfaces and validation. Agent-created artifacts must stay within their private data boundary. |
 | STAFF-01 | Open / Design | Chief-of-staff tools and scope | Advisory by default; define curated queries, estimates, correspondence drafting, overlay tools and autonomous scripting limits. No full hypothetical campaign simulations in MVP. |
 | STAFF-02 | Open / Design | Delegated responsibilities | Natural-language delegation supported, prompt discourages excessive delegation. Decide how to store and revoke delegation, distinguish advising/drafting/sending and ensure unauthorized mechanical actions cannot occur. |
-| STAFF-03 | Open / Design | Notification policy | Staff may pause for urgent developments. Specify alert data, severity, acknowledgment/dismissal, resumption policy, repeated alerts and handling of multiple urgent developments. |
+| STAFF-03 | Open / Design | Notification policy | Urgent alerts trigger a decision pause ([ADR-0002](../architecture/decisions/0002-hourly-decisions.md)). Specify alert data, severity, acknowledgment/dismissal, resumption policy, repeated alerts and handling of multiple urgent developments. |
 | STAFF-04 | Open / Test | Assessment quality | Evaluate distinction between observations and inference, provenance, staleness, map accuracy, estimates and willingness to challenge uncertain assumptions. |
 
 ## 9. Technical architecture — separate discussion
 
-The following items are **not decided by the high-level gameplay discussion**. Do not lock them down merely to complete this document.
+The following items are **tracked separately from the high-level gameplay discussion**. Do not lock them down merely to complete this document.
 
 | ID | Status / priority | Architecture decision | Questions to resolve |
 |---|---|---|---|
 | ARCH-01 | Open / Gate | Adjudicator process and stack | Language, persistence, world state/event records, seeded randomness, replay/checkpoint expectations, scenario loading and mechanical access interfaces. Go is a plausible candidate, not a final decision. |
-| ARCH-02 | Open / Gate | Hourly orchestration and synchronization | How decisions are collected consistently across all agents, simultaneous actions, barriers, prompts, conferences, mandatory human decisions and playback speed. Real-world inference time cannot confer in-game advantage. |
-| ARCH-03 | Open / Gate | **Chief-of-staff interactive/background invocations** | Work through desired unpaused conversations and independent urgent alert handling. Compare serialization, interleaving, concurrency and other architectures; do not assume concurrent execution. Consider scheduling, snapshot/staleness semantics, shared knowledge, action commits, interruption and failure behavior. |
-| ARCH-04 | Open / Gate | Player actions during advancing time | Determine which hourly boundary accepts actions, whether draft approval and direct dispatches can race with tick commits, validation/revalidation and stale-context reporting. |
+| ARCH-02 | Partial / Gate | Hourly orchestration and synchronization | [ADR-0001](../architecture/decisions/0001-campaign-pacing.md) sets playback ceilings. [ADR-0002](../architecture/decisions/0002-hourly-decisions.md) establishes simultaneous hourly collection and commitment so inference speed cannot change reaction time. Define synchronization, prompts, conferences and integration with TIME-01 and ARCH-10. |
+| ARCH-03 | Open / Gate | **Chief-of-staff interactive/background invocations** | Allow urgent escalation before hourly commitment while ordinary conversation continues ([ADR-0002](../architecture/decisions/0002-hourly-decisions.md)). Compare serialization, interleaving, concurrency and other architectures; do not assume concurrent execution. Consider scheduling, snapshot/staleness semantics, shared knowledge, action commits, interruption and failure behavior. |
+| ARCH-04 | Partial / Gate | Player actions during advancing time | [ADR-0002](../architecture/decisions/0002-hourly-decisions.md) queues ordinary actions for the next available window. Decision pauses allow current-hour revisions. Manual pause cannot reopen input while other agents reason. Define submission races, revalidation and stale-context reporting. |
 | ARCH-05 | Open / Gate | Information isolation and security | Scope observation and action APIs by role and participant; enforce no hidden-state access through scripts, tools, logs, errors or network paths. Protect credentials and ensure agent-generated code cannot escape its permitted environment. |
 | ARCH-06 | Open / Design | Sprite topology and lifecycle | Distinct persistent environment per commander plus player staff environment; choose where adjudicator and UI run, how agents start/wake/sleep, how persistence is used and when checkpoints or restores are worthwhile. |
 | ARCH-07 | Open / Design | Persistence and recovery | Agent knowledge storage, source log, campaign state, transaction boundaries, duplicate delivery/action handling, retries, crash/restart recovery, backup and testability. SQLite/files are candidates only. |
@@ -178,7 +180,7 @@ The accepted player experience requires ordinary conversations to continue while
 | UX-06 | Open / Design | Tactical interface | Direct deployment/redeployment, reserves and disengagement; optional staff advice. Define representation of simultaneous actions, command changes, mandatory decisions and hidden attributes. |
 | MVP-01 | Open / Design | Milestones and estimates | Establish a prioritized task list after rules/architecture review. Build structural foundations then increase fidelity selectively. Avoid spending the entire hackathon on the game engine before trying the staff workflow. |
 | MVP-02 | Open / Design | Test strategy | Minimal deterministic mechanical situations, seeded integration scenarios, source-vs-belief visibility tests and actual multi-agent playthroughs. Define scenario fixtures and expected outcomes. |
-| MVP-03 | Open / Design | Showcase success criteria | Select the historical subject, scope, adapted/authorized data, starting conditions, target runtime and demonstration plan. Show meaningful agent assistance and emergent failures of coordination, not just rule completeness. |
+| MVP-03 | Partial / Design | Showcase success criteria | [ADR-0001](../architecture/decisions/0001-campaign-pacing.md) targets 1–2 hours per seven-day campaign and a short demonstration of one major staff-assisted decision. Select the historical subject, scope, authorized or original data, starting conditions and demo sequence showing coordination challenges. |
 | MVP-04 | Open / Test | Playtesting priorities | Agent autonomy and reporting quality, traffic delays, loss/interception frequency, fatigue and supply constraints, combat frequency, victory margin, alert frequency, inference cost and player pacing. |
 
 ## 11. Explicitly deferred features
