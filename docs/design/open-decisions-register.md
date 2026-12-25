@@ -1,0 +1,210 @@
+# Napoleonic Campaign & Chief of Staff
+## Open Decisions Register
+
+**Version:** 0.1 — high-level brainstorming baseline  
+**Date:** 24 December 2026  
+**Companion:** [Game Design Document](game-design-document.md)
+
+## 1. How to use this register
+
+The high-level game design is sufficiently established to proceed to detailed rules and architecture work. This register identifies unresolved cases, provisional choices that need validation, and intentionally deferred functionality. It does not reopen settled design decisions by default.
+
+Each item has a stable identifier for use in future specifications and engineering tickets.
+
+| Status | Meaning |
+|---|---|
+| Open | A decision or investigation is necessary. |
+| Provisional | A preferred approach exists but is not final. |
+| Deferred | Not necessary for the initial implementation unless deliberately reprioritized. |
+
+Priority is relative to **when the decision must be made**, not an estimate of its implementation cost.
+
+- **Gate:** Resolve before the relevant specification is finalized or foundational work begins.
+- **Design:** Resolve in the detailed subsystem specification or technical architecture conversation.
+- **Test:** Resolve or tune once an integrated implementation is available.
+- **Later:** Out of initial scope; revisit if there is time or after the hackathon.
+
+Status and priority should be updated as decisions are made, with the selected approach, rationale and affected specifications recorded alongside each ID.
+
+## 2. Highest-priority prerequisites
+
+| ID | Status / priority | Decision or investigation | Current position and next action |
+|---|---|---|---|
+| PRE-01 | Open / Gate | Complete Flight of the Eagle (FotE) rules review | Review the relevant full reference rules before finalizing the engine specification. The user will provide exact details where needed. Inventory rule inputs, required state, update timings, outputs, exceptions and discretionary judgments. |
+| PRE-02 | Open / Gate | Adaptation boundaries and materials | Record each intended adaptation, including hex geography and removal of discretionary umpiring. Confirm permission for any direct reuse of protected materials; independently author implementation, terminology, scenario data and assets where appropriate. Historical facts may inform original scenarios. |
+| PRE-03 | Open / Gate | Foundational state and dependencies | Use the rules review to establish division and corps state, formation representation, time and authority boundaries, information restrictions and interactions before simplifying numerical rules. |
+| PRE-04 | Open / Design | Mechanics and implementation cut line | Classify each rule as retained in concept, adapted, initially simplified or deferred. Balance costs and gameplay value after PRE-01–03. |
+| PRE-05 | Open / Design | Technical architecture discussion | Resolve infrastructure, orchestration, concurrency, API, storage, security and connector decisions in the planned separate conversation. |
+| PRE-06 | Open / Design | Showcase selection | Review simpler reference campaigns and select a manageable historical subject; use original or authorized scenario materials. Build minimal fictional fixtures regardless of showcase choice. |
+
+**Required outputs of the rules review**
+
+- A mechanics matrix: subsystem; referenced rule; required state; trigger; inputs; result; affected subsystems; discretion/ambiguity; adaptation decision; tests.
+- A list of rules whose required state or timing affects the foundational model, rather than merely a formula.
+- An explicit list of rules simplified temporarily, rules intentionally changed, and excluded rules.
+- A mechanically complete resolution policy for reachable cases, even if it sacrifices some historical realism.
+- A revision to the estimated MVP scope and the implementation plan.
+
+The brainstorming discussion established the design direction, not a full audited copy of the rules. Numerical values quoted by the user are reference inputs for this review; they are not independently verified in this document.
+
+## 3. Geography, time and movement
+
+| ID | Status / priority | Decision | Current position and next action |
+|---|---|---|---|
+| GEO-01 | Provisional / Design | Hex scale and map geometry | Working preference: approximately 2–3 km per center-to-center step. Check battle zone size, column footprints, passive sensing and actual showcase dimensions before selecting. |
+| GEO-02 | Open / Design | Scenario map schema and named waypoints | Define terrain, road edges, settlements, valid named command locations, crossings and public map representation. All roads are equivalent; strategic movement remains roads-only. |
+| GEO-03 | Provisional / Design | Geographic knowledge | Shared static map initially. Exact displayed granularity, reporting location descriptions and whether hidden geographic information is needed later remain open. |
+| GEO-04 | Open / Design | Path tie-breaking and route changes | Choose deterministic shortest-path tie-breaks, waypoint validation, behavior at an unnamed/mid-edge position, and handling of reversals, route amendments and blocked routes without leaking hidden state. |
+| TIME-01 | Open / Gate | Hourly phase ordering | Define decisions/actions, simultaneous movement, contact, deliveries, sensing, combat, daily accounting and clock advancement; resolve a battle coinciding with midnight. |
+| TIME-02 | Open / Design | Movement and contacts within an hour | Ticks must remain one hour, but paths swept during a tick may be examined for collision, observation or delivery. Define a deterministic within-tick ordering/approximation that does not require independent sub-hourly event scheduling. |
+| TIME-03 | Open / Design | Activity and duration rounding | Specify how fractional distances and non-whole-hour durations are represented; potential use of integer meters and tick rounding is a proposal rather than a decision. |
+| MOV-01 | Open / Gate | Column representation details | Establish head position, traversed route, division length formula, marching speed, occupied intervals, retention of route history and how location eligibility is derived for a division occupying multiple hexes. |
+| MOV-02 | Open / Design | Detachments versus corps integrity | Early discussion allowed some limited division splitting; later discussion emphasized that corps must remain together operationally. Determine the exact reference exceptions, whether any are needed for MVP, and avoid general independent division movement. |
+| MOV-03 | Open / Design | Formation transitions | Define assembly point selection, concentration geometry, durations, division availability during transitions, road occupation and re-forming an extended column without teleporting troops. |
+| MOV-04 | Open / Design | Formation interruption | Define what happens when a road column or reorganizing corps is halted, contacted, attacked, broken or routed; incorporate combat formation and rest states. No extra road-formation effectiveness penalty. |
+| MOV-05 | Open / Design | Marching speed and schedules | Review reference speed, march/forced-march rules, rest, relevant effects of exhaustion and composition; choose how the common corps movement rate is computed. |
+| HQ-01 | Open / Design | Attached corps commander position | Choose head, fixed offset or another deterministic location within the formation, including combat formation and partial arrival into a battle. |
+| HQ-02 | Open / Design | Army HQ formation properties | Define HQ footprint, speed, movement, supply, passive observation, interaction with roads, vulnerability and treatment when an enemy approaches it. It has no independently roaming army commander or active cavalry patrols. |
+
+## 4. Traffic conflicts and direct conferences
+
+| ID | Status / priority | Decision | Current position and next action |
+|---|---|---|---|
+| TRA-01 | Open / Gate | Road occupancy model | Derive occupied intervals from extended columns; prevent ordinary friendly overlaps. Specify following and stopping behavior, interval boundaries, assembled formations and stationary blocking traffic. |
+| TRA-02 | Open / Design | Junction arbitration | Define how merging and crossing columns gain priority, release the junction and resolve same-tick arrivals; determine when commanders can negotiate rather than use an automatic priority rule. |
+| TRA-03 | Open / Design | Passing and overtaking | Allow friendly passing with a fixed time cost and controlled occupancy exception. Define how columns physically progress and reestablish non-overlap, including overtaking if supported. |
+| TRA-04 | Open / Design | Multiple columns and deadlocks | Specify valid options for >2 formations, pairwise versus grouped encounters, cyclic waits, route alternatives and deterministic fallback if agents cannot agree. |
+| TRA-05 | Open / Design | Direct conference conditions | Define proximity, initial finding delay, meeting duration, who can participate and what happens if an ongoing movement or encounter separates them. One-hour initial delay and bounded exchanges are proposals. |
+| TRA-06 | Open / Design | Agreement/action protocol | Free-form conference discussion should produce a validated mechanical resolution; determine confirmation, conflicting proposals, timeouts and default actions. |
+| TRA-07 | Open / Test | Fixed penalties | Tune waiting, passing, overtaking and reorganization times for meaningful coordination and tolerable pacing. |
+
+## 5. Couriers, intelligence and reconnaissance
+
+| ID | Status / priority | Decision | Current position and next action |
+|---|---|---|---|
+| COM-01 | Open / Design | Courier state and route targeting | Define recipient location input from permitted sender knowledge, movement speed, path progress, destination semantics, and encounter conditions for recipient delivery. |
+| COM-02 | Open / Design | Formation traces | Automatic generation and acquisition are agreed. Decide exact trace geometry, generation timing, expiry, whether traces occur at every road node, freshness/monotonicity rules and handling of redirects within a tick. |
+| COM-03 | Open / Design | Unsuccessful delivery | Wait-then-return is agreed. Choose waiting duration, what new leads can be found while waiting, whether return journeys carry the original dispatch, and how a returning courier follows the sender's traces. |
+| COM-04 | Open / Design | Loss, delay and interception | Define probabilities, circumstances, visibility and outcomes for outbound/return/report journeys. Sender never automatically learns true delivery or failure; a separate confirmation or failure report is required. |
+| COM-05 | Open / Design | Dispatch management | Define IDs, timestamps, acknowledgment references, duplicate/obsolete messages and any practical dispatch limits; initial orders and retransmissions are natural-language messages. |
+| COM-06 | Open / Design | Contact and conference information | Clarify what observations of co-located friendly units become available to participants and whether conferencing reveals local mechanical information beyond ordinary messages. |
+| REC-01 | Open / Design | Passive observation geometry | User-supplied reference values: 5 km radius if corps includes cavalry, 1 km otherwise. Decide distance basis, coverage around extended units, terrain effects, hourly snapshots and HQ sensing. |
+| REC-02 | Open / Design | Sound of the guns | User-supplied reference range: 30 km with direction and approximate intensity, greater precision closer in. Define direction granularity, intensity categories, battle timing and multiple nearby battle sounds. |
+| REC-03 | Open / Design | Patrol state and movement | Persistent patrols, road-bound, mechanically controlled, no separate agent. User-supplied reference speeds: patrols 5 km/h and reports 10 km/h. Define destination options (named places, other corps, until contact), movement, holding, return and recall/retasking. |
+| REC-04 | Open / Design | Patrol encounter adjudication | Opposing patrols block/bounce; a regular formation may push back a patrol without being slowed. Formalize simultaneous encounters, movement interruption, destruction and subsequent contact state. |
+| REC-05 | Open / Design | Patrol availability | Daily deployments limited according to light cavalry/dragoons and corps composition. Confirm exact capacity calculations, midnight reset, losses, recovery and whether the reference rules naturally prevent indefinite buildup of persistent patrols. Concurrent cap or lifetime limits remain optional proposals. |
+| REC-06 | Open / Design | Reconnaissance outcome table | User supplied a 2d6 graded information mechanism: low rolls yield no report and imply patrol loss; higher rolls reveal progressively richer location, movement and strength information. Highest result should reveal additional composition information instead of assuming detailed enemy order-of-battle knowledge. Confirm precise implementation and whether passive sensing or regular-unit contact uses the same table. |
+| REC-07 | Open / Design | Continuing contact | Distinguish first encounter/recontact from ongoing contact. Avoid an automatic independent destruction-risk roll every hour unless deliberately intended; determine when additional reports are generated. |
+| REC-08 | Provisional / Design | Patrol report journey reuse | Prefer reusing the courier infrastructure (with appropriate speed/origin). Decide how patrols know where HQ is, when reports dispatch, and whether all ordinary interception, loss and trace rules apply. |
+| REC-09 | Open / Design | Observation and report model | Specify observation IDs, source, time observed versus received, permitted location precision, absent fields and representation of unidentified or partially identified formations. |
+| REC-10 | Open / Design | Initial intelligence | Determine what each commander knows initially about the enemy order of battle, friendly starting dispositions and scenario context. Avoid unnecessary enemy certainty. |
+
+## 6. Fatigue, morale, supply and victory
+
+| ID | Status / priority | Decision | Current position and next action |
+|---|---|---|---|
+| END-01 | Open / Gate | Fatigue and morale state | Review the reference rules for division-level state, forced marches, rest, recovery and fatigue calculation before finalizing formation models. |
+| END-02 | Open / Design | Daily and pre-battle phases | Retain midnight bookkeeping and pre-battle fatigue computation. Establish activity ledger and handling of partial days, consecutive battles, effects already applied and midnight/battle coincidence. |
+| END-03 | Open / Design | Routing and recovery | Specify routing mechanics, movement, reorganization, morale recovery and how broken/destroyed/temporarily unavailable divisions differ. |
+| LOG-01 | Open / Gate | Supply categories and granularity | Finite carried corps supplies, no independent supply trains. Identify categories, capacity, unit-level versus corps-level accounting requirements and relevant state in the full reference rules. |
+| LOG-02 | Open / Design | Resupply and consumption | Select the relevant short-campaign rules; define existing depot mechanics, availability, consumption, transport abstraction and shortage penalties. |
+| LOG-03 | Open / Design | Local resources and depots | Decide whether foraging, requisitioning, depot inventories/ownership, and lines of communication are essential for showcase or can be simplified. New depot construction and long-term medical recovery are excluded. |
+| VIC-01 | Open / Design | Eligible functional divisions | Victory compares the proportion of starting divisions remaining functional. Define eligible division types, broken/destroyed/temporary condition, handling of scenario reinforcements and recovery, exact evaluation time. |
+| VIC-02 | Provisional / Test | Draw rule | Compare functional fractions with a proposed configurable margin (percentage-point difference). Decide margin and whether severe mutual losses require a distinct draw condition. |
+| VIC-03 | Deferred / Later | Territorial/objective scoring | Initial outcome uses army condition at a fixed scenario end time. Territorial and asymmetric scoring can be added later; narrative territorial objectives may still guide agents. |
+
+## 7. Battles and tactical mechanics
+
+| ID | Status / priority | Decision | Current position and next action |
+|---|---|---|---|
+| BAT-01 | Provisional / Design | Contact trigger | Same-or-adjacent campaign hexes; include swept movement, not solely endpoint overlap. Tune if excessively frequent. Establish how continuing or previously refused contacts are handled. |
+| BAT-02 | Provisional / Design | Battle zone geometry | Prefer central hex and six neighbors. Check physical extent at chosen scale and specify deterministic battle center selection when several contacts occur simultaneously. |
+| BAT-03 | Open / Gate | Overlapping zones and battle assignment | Support nearby battles without allowing division duplication. Define which battle eligible uncommitted divisions join, whether choice is automatic or commanded, and how corps-level cohesion constrains choices. |
+| BAT-04 | Open / Gate | Battle absorption of road columns | Trailing divisions automatically enter battle reserve on reaching the participation zone. Design how the column compresses and how road occupancy/remaining marching path evolves without turning divisions into autonomous strategic entities. |
+| BAT-05 | Open / Design | Division participation criterion | Define when a long division counts as present (representative position, full arrival, partial overlap, etc.) and when a newly available division can deploy in relation to combat rounds. |
+| BAT-06 | Open / Design | Battle command edge cases | Army commander priority, first corps commander and random tie-break at start are agreed; later corps do not supersede and army commander joins at round boundary. Determine what happens if no corps commander has physically arrived, an incumbent departs or is incapacitated, or the HQ could qualify for multiple battles. |
+| BAT-07 | Open / Design | Initial deployment and standoff | Both deploy: battle; one deploys: non-deploying side loses and pursuit; neither deploys: blocked standoff. Determine simultaneous decision protocol, standoff state, retry/withdrawal and reinforcement behavior. |
+| BAT-08 | Open / Design | Round ordering and mechanical formulas | Two-hour sector rounds integrated with the hourly clock. Review precise redeployment timing, modifiers, morale effects, breaks, empty-sector control, results, terrain and possible end-of-round interactions. |
+| BAT-09 | Provisional / Design | Corps integrity validation | Retain adjacency-based deployment for divisions of same corps, no umpire-imposed geographic sector restrictions. Clarify meaning of engaged/uncommitted corps, simultaneous redeployments and fragmentation caused by combat (prefer a deployment constraint, not invalidating involuntary state). |
+| BAT-10 | Open / Design | Disengagement, losses and pursuit | Review reference mechanics and define tactical choice timing, final round, post-battle losses and return to strategic state; specify physical positions, restoration of road/combat formation, retreat and routing. |
+| BAT-11 | Open / Design | Tactical information contract | Preserve partial visibility: deployed enemy baseline attributes known, current condition and reserve unknown. Define exact permitted event/result fields, who sees local details (including non-commanding corps commanders) and prevent hidden reserve leakage. |
+| BAT-12 | Open / Test | Battle-zone tuning | Ensure same-or-adjacent contact and local participation zones support nearby concurrent engagements without trigger loops or unrealistic automatic mass engagements. |
+
+## 8. Commander agents and personal staff
+
+| ID | Status / priority | Decision | Current position and next action |
+|---|---|---|---|
+| AG-01 | Open / Gate | Agent hourly cycle | All commanders invoked hourly; inexpensive rules and possibly decision-model filtering determine need for full LLM reasoning. Choose mandatory decisions, escalation triggers, batch input format and continuation/no-op behavior. |
+| AG-02 | Open / Design | Mission command prompts | Mission command is agreed but driven by prompts. Design and version prompts, scenario briefings, reporting obligations, role instructions and behavior when information or orders conflict. Tune during testing. |
+| AG-03 | Open / Design | Knowledge schema | Preserve append-only source records and mutable, provenance-linked intelligence. Specify formation identity uncertainty, conflicting reports, communication metadata, logistics and command relationships. |
+| AG-04 | Open / Design | Orders and objectives records | Refine representation of natural-language originals, interpretations, source, constraints, task status, updates, revocation and competing operational authority. Plans/intentions remain free-form agent-managed. |
+| AG-05 | Open / Design | Agent tools | Define minimal read/write knowledge and mechanical API tools, public geography, permitted analysis, local scripting interfaces and validation. Agent-created artifacts must stay within their private data boundary. |
+| STAFF-01 | Open / Design | Chief-of-staff tools and scope | Advisory by default; define curated queries, estimates, correspondence drafting, overlay tools and autonomous scripting limits. No full hypothetical campaign simulations in MVP. |
+| STAFF-02 | Open / Design | Delegated responsibilities | Natural-language delegation supported, prompt discourages excessive delegation. Decide how to store and revoke delegation, distinguish advising/drafting/sending and ensure unauthorized mechanical actions cannot occur. |
+| STAFF-03 | Open / Design | Notification policy | Staff may pause for urgent developments. Specify alert data, severity, acknowledgment/dismissal, resumption policy, repeated alerts and handling of multiple urgent developments. |
+| STAFF-04 | Open / Test | Assessment quality | Evaluate distinction between observations and inference, provenance, staleness, map accuracy, estimates and willingness to challenge uncertain assumptions. |
+
+## 9. Technical architecture — separate discussion
+
+The following items are **not decided by the high-level gameplay discussion**. Do not lock them down merely to complete this document.
+
+| ID | Status / priority | Architecture decision | Questions to resolve |
+|---|---|---|---|
+| ARCH-01 | Open / Gate | Adjudicator process and stack | Language, persistence, world state/event records, seeded randomness, replay/checkpoint expectations, scenario loading and mechanical access interfaces. Go is a plausible candidate, not a final decision. |
+| ARCH-02 | Open / Gate | Hourly orchestration and synchronization | How decisions are collected consistently across all agents, simultaneous actions, barriers, prompts, conferences, mandatory human decisions and playback speed. Real-world inference time cannot confer in-game advantage. |
+| ARCH-03 | Open / Gate | **Chief-of-staff interactive/background invocations** | Work through desired unpaused conversations and independent urgent alert handling. Compare serialization, interleaving, concurrency and other architectures; do not assume concurrent execution. Consider scheduling, snapshot/staleness semantics, shared knowledge, action commits, interruption and failure behavior. |
+| ARCH-04 | Open / Gate | Player actions during advancing time | Determine which hourly boundary accepts actions, whether draft approval and direct dispatches can race with tick commits, validation/revalidation and stale-context reporting. |
+| ARCH-05 | Open / Gate | Information isolation and security | Scope observation and action APIs by role and participant; enforce no hidden-state access through scripts, tools, logs, errors or network paths. Protect credentials and ensure agent-generated code cannot escape its permitted environment. |
+| ARCH-06 | Open / Design | Sprite topology and lifecycle | Distinct persistent environment per commander plus player staff environment; choose where adjudicator and UI run, how agents start/wake/sleep, how persistence is used and when checkpoints or restores are worthwhile. |
+| ARCH-07 | Open / Design | Persistence and recovery | Agent knowledge storage, source log, campaign state, transaction boundaries, duplicate delivery/action handling, retries, crash/restart recovery, backup and testability. SQLite/files are candidates only. |
+| ARCH-08 | Open / Design | Connector and model choices | Review current Fly connector capabilities and Hack-mas requirements. Evaluate Jev as hourly decision filter or other typed decisions; distinguish low-cost evaluation from full LLM calls. Decide other eligible connectors and verify costs/access. |
+| ARCH-09 | Open / Design | Player-facing integration | UI/backend API, notifications, streaming or polling, persistence of completed conversations and artifacts, draft approvals, tactical views, map data and temporary overlays. |
+| ARCH-10 | Open / Design | Agent failure and runaway work | Define action deadlines or iteration bounds, safe fallback when an agent fails, cost limits, slow inference, malformed actions and stalled negotiations. No automatic hidden-state disclosure. |
+| ARCH-11 | Provisional / Later | Full campaign checkpoints/branching | Potential Sprite showcase capability; coordinated restoration and nondeterministic external inference complicate exact reproduction. Evaluate after core workflow. |
+
+### Architecture constraint summary
+
+The accepted player experience requires ordinary conversations to continue while simulation time can advance, urgent issues to pause the simulation without replacing the ongoing conversation, and a means to end that conversation before starting another. This **does not require that two LLM invocations actually run concurrently**. Evaluate alternatives against the desired UX before selecting a concurrency model.
+
+## 10. UI, testing and delivery
+
+| ID | Status / priority | Decision | Current position and next action |
+|---|---|---|---|
+| UX-01 | Open / Design | Interface layout | Hybrid, prominent chief-of-staff conversation and operational map; accessible correspondence, battle controls and time controls. Exact visual design and navigation remain open. |
+| UX-02 | Open / Design | Draft approval and dispatch workflow | Default staff-mediated workflow, direct correspondence supported. Specify editing, review, approval and action confirmation; distinguish drafts and sent orders. |
+| UX-03 | Open / Design | Intelligence map projection | Auto-generated from report-derived structured intelligence. Select symbol conventions, uncertainty and timestamps, reported vs projected locations, stale markers and access to provenance; never display authoritative hidden positions. |
+| UX-04 | Provisional / Design | Temporary overlay lifecycle | Conversation-scope by default, aggressive cleanup, replacement/expiration, individual or clear-all dismissal. Define allowed marker/region/route types and how overlays created outside conversations expire. |
+| UX-05 | Open / Design | Conversation and urgent alert lifecycle | One active conversation; explicit end; completed history; urgent notification does not replace active conversation. Define behavior if player ignores/dismisses an alert, conversation is generating a response, or a required mechanical decision is pending. |
+| UX-06 | Open / Design | Tactical interface | Direct deployment/redeployment, reserves and disengagement; optional staff advice. Define representation of simultaneous actions, command changes, mandatory decisions and hidden attributes. |
+| MVP-01 | Open / Design | Milestones and estimates | Establish a prioritized task list after rules/architecture review. Build structural foundations then increase fidelity selectively. Avoid spending the entire hackathon on the game engine before trying the staff workflow. |
+| MVP-02 | Open / Design | Test strategy | Minimal deterministic mechanical situations, seeded integration scenarios, source-vs-belief visibility tests and actual multi-agent playthroughs. Define scenario fixtures and expected outcomes. |
+| MVP-03 | Open / Design | Showcase success criteria | Select the historical subject, scope, adapted/authorized data, starting conditions, target runtime and demonstration plan. Show meaningful agent assistance and emergent failures of coordination, not just rule completeness. |
+| MVP-04 | Open / Test | Playtesting priorities | Agent autonomy and reporting quality, traffic delays, loss/interception frequency, fatigue and supply constraints, combat frequency, victory margin, alert frequency, inference cost and player pacing. |
+
+## 11. Explicitly deferred features
+
+These are outside the initial scope or only candidates for later consideration, rather than omissions requiring immediate implementation.
+
+| ID | Feature |
+|---|---|
+| DEF-01 | Granular road quality, road class modifiers, general strategic cross-country movement |
+| DEF-02 | Individually pathfinding each division or general free-maneuver tactical map |
+| DEF-03 | Different commanders' static geographic knowledge maps |
+| DEF-04 | Strategically independent supply trains, construction of depots, long-term hospitals and recruitment |
+| DEF-05 | Territorial control scoring and extensive asymmetrical victory logic |
+| DEF-06 | Independent army-HQ cavalry patrols (intentionally omitted to preserve reliance on subordinate reporting) |
+| DEF-07 | Full hypothetical campaign simulation for staff analysis |
+| DEF-08 | Conversation threads and manually created player annotations |
+| DEF-09 | Rich historical rank arbitration, explicit personality/loyalty mechanics or enforcement of obedience |
+| DEF-10 | Sophisticated checkpoint-based alternative timelines, if not needed for core showcase |
+
+## 12. Recommended next sequence
+
+1. Preserve the two high-level design files as the baseline; record changes by decision ID.
+2. Hold the **separate technical architecture discussion**, focusing especially on ARCH-02–05.
+3. Conduct the full reference rules review (PRE-01–04) before freezing the simulation engine state/detailed rules.
+4. Write the mechanical engine and agent system specifications, resolving their dependent open items.
+5. Write the technical architecture and detailed implementation plan, incorporating the review results, chosen connectors and feasible milestone cut line.
+6. Reassess numerical values and provisional game design choices using fictional scenarios and the historical showcase.
+
+The architecture conversation and rule review can inform one another. No exact sequence of detailed specification work has been mandated beyond completing the rules review before finalizing foundational mechanical choices.
