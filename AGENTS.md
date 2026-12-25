@@ -8,11 +8,19 @@ This project is an agent-driven Napoleonic operational wargame adapted from Flig
 
 - `docs/design/game-design-document.md`: established gameplay requirements.
 - `docs/design/open-decisions-register.md`: unresolved decisions and deferred features.
-- `docs/rules/`: detailed mechanical rules.
-- `docs/architecture/`: established technical decisions.
-- `docs/planning/`: implementation priorities and milestones.
 
-Read the relevant specifications before implementing a feature.
+### Planned documentation
+
+- `docs/rules/` — simulation engine specification and detailed mechanical rules.
+- `docs/agents/` — agent system specification.
+- `docs/architecture/` — established technical decisions.
+- `docs/planning/` — implementation priorities and milestones.
+
+## Design decisions
+
+Read the relevant specifications before implementing a feature. Flag conflicts between authoritative documents and seek clarification before relying on either interpretation.
+
+Reference applicable decision IDs in specifications and implementation tasks. When a decision is resolved, update its register entry with the outcome, rationale and affected specifications.
 
 Do not silently resolve open design decisions. Identify ambiguities and request clarification when they materially affect implementation.
 
@@ -28,7 +36,8 @@ Do not silently resolve open design decisions. Identify ambiguities and request 
 
 ## Implementation principles
 
-- Preserve structural compatibility with the intended full ruleset.
+- Complete the Flight of the Eagle rules review (PRE-01) before finalizing the simulation engine specification or foundational mechanical models.
+- Temporary mechanical simplifications must preserve the full ruleset’s requirements for state, authority, information boundaries and timing.
 - Prefer incremental mechanical fidelity over incompatible shortcuts.
 - Avoid implementing deferred features without explicit instruction.
 - Prefer straightforward implementations over speculative abstractions.
