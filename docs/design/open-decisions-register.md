@@ -1,7 +1,7 @@
 # Napoleonic Campaign & Chief of Staff
 ## Open Decisions Register
 
-**Version:** 0.2 — hourly decisions and pacing
+**Version:** 0.3 — agent failure policy
 
 **Date:** 25 December 2026
 **Companion:** [Game Design Document](game-design-document.md)
@@ -161,7 +161,7 @@ The following items are **tracked separately from the high-level gameplay discus
 | ARCH-07 | Open / Design | Persistence and recovery | Agent knowledge storage, source log, campaign state, transaction boundaries, duplicate delivery/action handling, retries, crash/restart recovery, backup and testability. SQLite/files are candidates only. |
 | ARCH-08 | Open / Design | Connector and model choices | Review current Fly connector capabilities and Hack-mas requirements. Evaluate Jev as hourly decision filter or other typed decisions; distinguish low-cost evaluation from full LLM calls. Decide other eligible connectors and verify costs/access. |
 | ARCH-09 | Open / Design | Player-facing integration | UI/backend API, notifications, streaming or polling, persistence of completed conversations and artifacts, draft approvals, tactical views, map data and temporary overlays. |
-| ARCH-10 | Open / Design | Agent failure and runaway work | Define action deadlines or iteration bounds, safe fallback when an agent fails, cost limits, slow inference, malformed actions and stalled negotiations. No automatic hidden-state disclosure. |
+| ARCH-10 | Partial / Design | Agent failure and runaway work | [ADR-0003](../architecture/decisions/0003-agent-failure-policy.md) adopts ARCH-10.1–10.4. Debug suspends on exhausted recovery. Production permits validated isolated fallbacks and suspends on systemic failure or missing valid fallbacks. Define recovery criteria, resource limits, duplicate prevention, fallback actions, systemic thresholds, staff availability and negotiation impasses. |
 | ARCH-11 | Provisional / Later | Full campaign checkpoints/branching | Potential Sprite showcase capability; coordinated restoration and nondeterministic external inference complicate exact reproduction. Evaluate after core workflow. |
 
 ### Architecture constraint summary
