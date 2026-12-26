@@ -1,6 +1,6 @@
 # ADR-0008 — Built-in tools, staff scripting and playtest feedback
 
-Accepted 26 December 2026 · B6 · AG-05, STAFF-01, ARCH-05, MVP-02, MVP-04
+Accepted 26 December 2026 · Amended 26 December 2026 · B6 · AG-05, STAFF-01, ARCH-05, MVP-02, MVP-04
 
 ## Decision
 
@@ -18,4 +18,4 @@ Review generated scripts and reports alongside repeated tool calls, failures, in
 
 ## Still open
 
-PRE-01 informs the mechanical tool inventory. Define the tool interfaces, feedback format and instrumentation during specification. Python with its standard library and prepared datasets is a candidate. Runtime selection, exact resource limits and enforcement of isolation, including network restrictions, remain open under ARCH-05 and ARCH-10.
+PRE-01 informs the mechanical tool inventory. Define the tool interfaces, feedback format and instrumentation during specification. [ADR-0014](0014-staff-script-isolation.md) sets the workspace boundary and runtime preference. Runtime selection, exact resource limits and enforcement of isolation, including network restrictions, remain open under ARCH-05 and ARCH-10.
