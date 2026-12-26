@@ -16,4 +16,4 @@ Use events and inexpensive hourly checks for due obligations. Resolve potential 
 - Allow at most one additional reasoning pass within the original assignment. If material changes continue, qualify the answer. Do not continually reassess completed advice unless assigned to monitor it.
 - Display each reply in full after generation and checks. No token streaming. Use a discreet simulated information cutoff such as *Assessment as of 0900*.
 
-This bounds delays and avoids presenting partial advice while intelligence changes. Scheduling, model choice, storage and recovery remain open (ARCH-03, ARCH-07, ARCH-08, ARCH-10).
+This bounds delays and avoids presenting partial advice while intelligence changes. See [ADR-0008](0008-agent-tools.md) for scripting and [ADR-0009](0009-staff-failure.md) for recovery policy. Scheduling, model choice, storage and recovery mechanisms remain open (ARCH-03, ARCH-07, ARCH-08, ARCH-10).

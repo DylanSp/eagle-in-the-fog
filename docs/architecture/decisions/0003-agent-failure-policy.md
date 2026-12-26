@@ -16,7 +16,7 @@ Accepted 25 December 2026 · ARCH-10.1–10.4
 
 For malformed or illegal submissions, return only errors the participant is entitled to see. A commander requesting three patrols with two available may revise the request. A legal march toward an unseen enemy must pass validation and encounter the enemy through normal adjudication.
 
-Keep technical diagnostics separate from participant knowledge. Record the failed decision, simulated time, recovery attempts, fallback inputs and accepted actions for diagnosis and mechanical replay. An isolated failure ordinarily produces no player-facing technical alert.
+Keep technical diagnostics separate from participant knowledge. Record the failed decision, simulated time, recovery attempts, fallback inputs and accepted actions for diagnosis and mechanical replay. An isolated commander failure ordinarily produces no player-facing technical alert. For the player’s own staff, see [ADR-0009](0009-staff-failure.md).
 
 ## Rationale and limits
 
@@ -26,4 +26,4 @@ A missing initial deployment could cause defeat and pursuit. Continuing by defau
 
 ## Still open
 
-Define timeout and retry criteria, correction and resource budgets, duplicate prevention (ARCH-07), systemic failure thresholds, and staff availability (ARCH-03). Specify decision-specific fallbacks, including tactical deployment, after the relevant rules review (PRE-01). Resolve genuine negotiation impasses separately (TRA-04–06).
+Define timeout and retry criteria, correction and resource budgets, duplicate prevention (ARCH-07), and thresholds for systemic failure and persistent staff unavailability (ARCH-03). Specify decision-specific fallbacks, including tactical deployment, after the relevant rules review (PRE-01). Resolve genuine negotiation impasses separately (TRA-04–06).
