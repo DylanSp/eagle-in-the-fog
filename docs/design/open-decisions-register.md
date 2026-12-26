@@ -1,9 +1,9 @@
 # Napoleonic Campaign & Chief of Staff
 ## Open Decisions Register
 
-**Version:** 0.3 — agent failure policy
+**Version:** 0.4 — correspondence approval and withdrawal
 
-**Date:** 25 December 2026
+**Date:** 26 December 2026
 **Companion:** [Game Design Document](game-design-document.md)
 
 ## 1. How to use this register
@@ -155,7 +155,7 @@ The following items are **tracked separately from the high-level gameplay discus
 | ARCH-01 | Open / Gate | Adjudicator process and stack | Language, persistence, world state/event records, seeded randomness, replay/checkpoint expectations, scenario loading and mechanical access interfaces. Go is a plausible candidate, not a final decision. |
 | ARCH-02 | Partial / Gate | Hourly orchestration and synchronization | [ADR-0001](../architecture/decisions/0001-campaign-pacing.md) sets playback ceilings. [ADR-0002](../architecture/decisions/0002-hourly-decisions.md) establishes simultaneous hourly collection and commitment so inference speed cannot change reaction time. Define synchronization, prompts, conferences and integration with TIME-01 and ARCH-10. |
 | ARCH-03 | Open / Gate | **Chief-of-staff interactive/background invocations** | Allow urgent escalation before hourly commitment while ordinary conversation continues ([ADR-0002](../architecture/decisions/0002-hourly-decisions.md)). Compare serialization, interleaving, concurrency and other architectures; do not assume concurrent execution. Consider scheduling, snapshot/staleness semantics, shared knowledge, action commits, interruption and failure behavior. |
-| ARCH-04 | Partial / Gate | Player actions during advancing time | [ADR-0002](../architecture/decisions/0002-hourly-decisions.md) queues ordinary actions for the next available window. Decision pauses allow current-hour revisions. Manual pause cannot reopen input while other agents reason. Define submission races, revalidation and stale-context reporting. |
+| ARCH-04 | Partial / Gate | Player actions during advancing time | [ADR-0002](../architecture/decisions/0002-hourly-decisions.md) makes correspondence approved outside an open player window irrevocable to prevent retroactive recall. Dispatch occurs at the next eligible hourly boundary. Correspondence approved within an open window remains revisable until commitment. Manual pause cannot reopen input while other agents reason. Define submission races, revalidation and stale-context reporting. |
 | ARCH-05 | Open / Gate | Information isolation and security | Scope observation and action APIs by role and participant; enforce no hidden-state access through scripts, tools, logs, errors or network paths. Protect credentials and ensure agent-generated code cannot escape its permitted environment. |
 | ARCH-06 | Open / Design | Sprite topology and lifecycle | Distinct persistent environment per commander plus player staff environment; choose where adjudicator and UI run, how agents start/wake/sleep, how persistence is used and when checkpoints or restores are worthwhile. |
 | ARCH-07 | Open / Design | Persistence and recovery | Agent knowledge storage, source log, campaign state, transaction boundaries, duplicate delivery/action handling, retries, crash/restart recovery, backup and testability. SQLite/files are candidates only. |

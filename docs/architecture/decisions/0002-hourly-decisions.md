@@ -1,6 +1,6 @@
 # ADR-0002 — Hourly decisions and player intervention
 
-Accepted 25 December 2026 · ARCH-02, ARCH-04
+Accepted 25 December 2026 · Amended 26 December 2026 · ARCH-02, ARCH-04
 
 ## Decision
 
@@ -9,16 +9,23 @@ At the start of each simulated hour, publish each participant's permitted observ
 The player's opportunity to act can close before the adjudicator finishes collecting other decisions.
 
 - **Ordinary play.** Submit previously queued actions automatically. Queue new approvals and direct actions for the next available window. Routine correspondence arrives normally. There is no hourly reaction interval or configurable pause on receipt.
-- **Decision pause.** An urgent staff alert or mandatory human decision pauses play before commitment. The player may act immediately and revise or withdraw any uncommitted player action for that hour. Required decisions must be answered before resuming.
+- **Decision pause.** An urgent staff alert or mandatory human decision pauses play before commitment. The player may act immediately and revise or withdraw uncommitted actions for that hour, subject to the correspondence rule below. Required decisions must be answered before resuming.
 - **Manual pause.** Stop advancement for deliberation. A manual pause preserves an open opportunity but cannot reopen a closed one. An urgent staff alert during a manual pause can still grant current-hour intervention before commitment.
 
-Show the player the intended dispatch hour. A queued order has not yet been sent.
+## Correspondence approval (amended 26 December 2026)
+
+The player's decision window at the moment of approval determines whether a dispatch can be recalled. This applies to both directly authored and staff-drafted correspondence.
+
+- **Outside an open player decision window**, approval is immediately irrevocable. Treat the courier as having departed for purposes of player control. The engine queues the dispatch unchanged and timestamps it at the next eligible hourly boundary. A later decision pause cannot restore the right to withdraw it.
+- **During an open player decision window**, the player may withdraw or revise the dispatch until that window commits. A revised version requires fresh approval. Commitment makes the dispatch irrevocable.
+
+Show the intended mechanical dispatch hour and whether withdrawal is still possible. Countermanding an irrevocable order requires a separate dispatch subject to ordinary courier rules.
 
 ## Rationale and example
 
 A timed reaction interval would reward reflexes. Keeping player input open until the slowest agent responds would let inference latency change dispatch timing.
 
-At 10:00, if player input has closed while another commander is reasoning, manually pausing and approving a dispatch queues it for 11:00. If staff instead flags a newly delivered report as urgent before 10:00 commitment, the player can reply at 10:00 and cancel a conflicting order queued for 10:00. Committed actions remain final.
+The amendment prevents newly received intelligence from retroactively changing an order already released. Suppose the player approves an advance between the 09:00 and 10:00 windows. An urgent report opens a 10:00 decision pause. The advance order still goes out at 10:00. The player can approve a countermand during the pause and revise or withdraw that countermand until commitment. If both dispatches go out, each travels independently.
 
 ## Dependencies
 
