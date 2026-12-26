@@ -29,4 +29,4 @@ The amendment prevents newly received intelligence from retroactively changing a
 
 ## Dependencies
 
-Resolve the staff's opportunity to escalate before committing the hour (ARCH-03, STAFF-03). This does not select an inference concurrency model. Submission races and stale approvals (ARCH-04), failures (ARCH-10), authorized conferences (TRA-04–06) and detailed mechanical phase ordering (PRE-01, TIME-01) remain open.
+Staff escalation and review follow [ADR-0004](0004-staff-execution.md), [ADR-0005](0005-staff-alerts.md) and [ADR-0006](0006-correspondence-review.md). Submission races (ARCH-04), recovery details (ARCH-10), authorized conferences (TRA-04–06) and detailed mechanical phase ordering (PRE-01, TIME-01) remain open.

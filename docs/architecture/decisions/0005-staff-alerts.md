@@ -1,0 +1,17 @@
+# ADR-0005 — Staff alerts and conversation lifecycle
+
+Accepted 26 December 2026 · B3 · STAFF-03, UX-05, ARCH-03
+
+## Decision
+
+Staff judge urgency in context. Routine notifications enter history. Important notifications attract attention without pausing. Urgent alerts appear independently and pause before hourly commitment under [ADR-0002](0002-hourly-decisions.md). Strongly suppress repeat interruptions unless material changes warrant renewed attention.
+
+Dismissal clears an alert without resuming. Resuming implicitly dismisses outstanding urgent staff alerts. Mandatory mechanical decisions independently prevent resumption until resolved.
+
+At most one conversation may be active. An alert leaves it and its pending reply intact. **Discuss** offers to end that conversation and start a new one with the alert as context. Completed conversations remain read-only and cannot resume.
+
+On explicit termination, cancel outstanding conversational work where practical. A late result cannot enter a new conversation or authorize an action. Preserve durable knowledge, completed drafts, standing responsibilities and delegated permissions.
+
+## Rationale and follow-up
+
+Separate alerts preserve the player's train of thought. Read-only history prevents stale context from silently becoming current. Test interruption frequency and whether important and urgent should merge (MVP-04). Alert fields and grouping remain open.
