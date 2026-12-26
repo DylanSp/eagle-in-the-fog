@@ -1,0 +1,31 @@
+# ADR-0016 — Application structure and backend stack
+
+Accepted 26 December 2026 · D1 · ARCH-01–03, ARCH-05–06, AG-05, MVP-02
+
+## Applications
+
+Keep one repository and one Go module with pinned dependencies. Build five separate executables following the [participant boundaries](0010-trust-model.md) and [infrastructure access rules](0015-security-verification.md).
+
+| Executable | Responsibility |
+|---|---|
+| Local launcher | Provision and manage campaign infrastructure with operator credentials. |
+| Adjudicator | Own authoritative world state, sequence authoritative operations and coordinate hourly decisions and mechanical resolution in one modular application. |
+| Commander | Run the autonomous decision cycle in each command's Sprite. Army and corps commanders use the same executable with role-specific instructions and tools. |
+| GHQ | Manage player interaction, staff scheduling, approvals and delegation for the shared GHQ participant. |
+| Analytical service | Manage the dedicated workspace and execute restricted jobs under [ADR-0014](0014-staff-script-isolation.md). Python remains the preferred script language. |
+
+Each participant schedules its own agent work. Build purpose-specific commander and staff workflows. Reuse infrastructure such as gameplay clients and provider adapters where requirements coincide. Keep prompts and scenario resources separate from application code and under version control.
+
+## Shared code and deployment
+
+Keep authoritative simulation types private to the adjudicator. Construct separate participant-facing records explicitly. Share gameplay contracts and deterministic calculations under [ADR-0013](0013-mechanical-validation.md). Callers supply every calculation input, including any time or random values. Calculation libraries cannot consult storage, networks or implicit campaign state.
+
+Prefer the Go standard library and add focused dependencies where useful. Script builds and tests, version applications and the gameplay protocol, and detect incompatible deployments. Deploy compiled Linux binaries directly to Sprites with only the resources each role needs.
+
+Target native launcher execution first. Support container packaging through configurable paths, credentials and listening addresses without requiring a desktop or host-specific shell tools.
+
+## Rationale and follow-up
+
+Separate binaries keep administrative and simulation code out of participant deployments. One toolchain reduces build work and lets estimates and adjudication use the same calculations. Explicit disclosure records keep new world fields private by default.
+
+D2–D4 cover state, randomness, protocols and persistence. PRE-01 still gates foundational mechanical models. Define wake-up and provisioning in D3 and D5. Evaluate optional Docker distribution and local development in D5 and D7. D6 covers script isolation. Provider integrations and frontend technology remain for E and F.
