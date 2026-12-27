@@ -20,4 +20,4 @@ Prompt injection may still influence decisions within existing authority. A play
 
 ## Still open
 
-Verify scoped remote execution, host-enforced network denial, resource limits, output bounds and termination. Define workspace operations and recovery details in D6b–D6c.
+[ADR-0029](0029-analytical-tools.md) defines exports and tools. [ADR-0030](0030-analytical-recovery.md) defines limits and recovery. Verify scoped transfer and execution, host-enforced network denial, resource limits, output bounds and termination.

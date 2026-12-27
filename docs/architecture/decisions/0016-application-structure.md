@@ -4,7 +4,7 @@ Accepted 26 December 2026 · Amended 27 December 2026 · D1 · ARCH-01–03, ARC
 
 ## Applications
 
-Keep one repository and one Go module with pinned dependencies. Build four separate executables following the [participant boundaries](0010-trust-model.md) and [infrastructure access rules](0015-security-verification.md).
+Keep one repository and one Go module with pinned dependencies. Build four application executables plus the [standalone calculation utility](0029-analytical-tools.md) for the analytical workspace. Organize the applications following the [participant boundaries](0010-trust-model.md) and [infrastructure access rules](0015-security-verification.md).
 
 | Executable | Responsibility |
 |---|---|
@@ -27,4 +27,4 @@ Target native launcher execution first. Support container packaging through conf
 
 Separate binaries keep administrative and simulation code out of participant deployments. One toolchain reduces build work and lets estimates and adjudication use the same calculations. Explicit disclosure records keep new world fields private by default.
 
-D2–D4 cover state, randomness, protocols and persistence. PRE-01 still gates foundational mechanical models. [ADR-0026](0026-campaign-provisioning.md) and [ADR-0028](0028-campaign-lifecycle.md) cover provisioning and wakefulness. Evaluate optional Docker distribution and local development in D7. D6 covers script isolation. Provider integrations and frontend technology remain for E and F.
+D2–D4 cover state, randomness, protocols and persistence. PRE-01 still gates foundational mechanical models. [ADR-0026](0026-campaign-provisioning.md) and [ADR-0028](0028-campaign-lifecycle.md) cover provisioning and wakefulness. Evaluate optional Docker distribution and local development in D7. [ADR-0030](0030-analytical-recovery.md) covers analytical execution and recovery. Provider integrations and frontend technology remain for E and F.

@@ -22,4 +22,4 @@ Review generated scripts and reports alongside repeated tool calls, failures, in
 
 ## Still open
 
-PRE-01 informs the mechanical tool inventory. Define the tool interfaces, feedback format and instrumentation during specification. [ADR-0014](0014-staff-script-isolation.md) sets the workspace boundary and runtime preference. Exact runtime packaging, resource limits and verification of isolation remain open under ARCH-05 and ARCH-10.
+PRE-01 informs the mechanical tool inventory. Define the tool interfaces, feedback format and instrumentation during specification. [ADR-0014](0014-staff-script-isolation.md) sets the workspace boundary and runtime preference. [ADR-0029](0029-analytical-tools.md) and [ADR-0030](0030-analytical-recovery.md) define tools and provisional limits. Runtime packaging and deployed verification remain open.
