@@ -11,8 +11,8 @@ Deny unnecessary connectivity by default. Restrict connectors by Sprite and oper
 | Local launcher | Operator provisioning and management facilities |
 | Adjudicator | Authoritative storage, required infrastructure and private participant wake services under [ADR-0020](0020-hourly-synchronization.md) |
 | Commander harness | Restricted gameplay API and authorized inference services |
-| GHQ | Commander access plus the analytical execution service and authenticated player interface |
-| Analytical Sprite | Receive GHQ jobs and return results under [ADR-0014](0014-staff-script-isolation.md) |
+| GHQ | Commander access, authenticated player interface and scoped remote control of its own analytical Sprite only |
+| Analytical Sprite | No outbound access, grants to other Sprites or connectors. GHQ supplies inputs and retrieves untrusted results under [ADR-0014](0014-staff-script-isolation.md) |
 | Player client | Authenticated GHQ gameplay interface only |
 
 Only the adjudicator may invoke participant wake services. They accept notifications only and expose no gameplay data, arbitrary task execution or administration.

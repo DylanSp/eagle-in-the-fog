@@ -1,6 +1,6 @@
 # ADR-0008 — Built-in tools, staff scripting and playtest feedback
 
-Accepted 26 December 2026 · Amended 26 December 2026 · B6 · AG-05, STAFF-01, ARCH-05, MVP-02, MVP-04
+Accepted 26 December 2026 · Amended 27 December 2026 · B6 · AG-05, STAFF-01, ARCH-05, MVP-02, MVP-04
 
 ## Decision
 
@@ -8,7 +8,11 @@ Provide built-in tools for routine work so economical models can perform it reli
 
 Autonomous commanders may maintain private records, notes and plans. They use the supplied tools exclusively and cannot write or execute scripts. This bounds development scope and compute across the commander fleet.
 
-Only the chief of staff may create and run supplementary analytical scripts for player-assigned work ([ADR-0004](0004-staff-execution.md)). Retain reusable scripts and results privately within the campaign. Use a minimal curated environment with bounded execution and permitted input data. No agent may install dependencies or use an unrestricted shell. Scripts cannot exercise executive authority, access credentials or alter protected records. Full hypothetical campaign simulation remains excluded.
+Only the chief of staff may create and run supplementary analytical scripts for player-assigned work ([ADR-0004](0004-staff-execution.md)). Expose curated script and file tools. No agent receives a general shell or dependency installation tool.
+
+**Analytical Sprite exception (D6a).** Assume arbitrary code execution exclusively inside the campaign's dedicated analytical Sprite. Generated scripts may invoke local utilities, install locally available packages or modify the entire workspace. Accept loss of scripts and results. No other Sprite or launcher may run agent-generated code or grant agents general-purpose system access.
+
+Enforce isolation and execution bounds outside the untrusted workspace. Supply only permitted inputs. Deny outbound connectivity, connectors, credentials, protected records and mechanical authority. Full hypothetical campaign simulation remains excluded.
 
 ## Playtesting
 
@@ -18,4 +22,4 @@ Review generated scripts and reports alongside repeated tool calls, failures, in
 
 ## Still open
 
-PRE-01 informs the mechanical tool inventory. Define the tool interfaces, feedback format and instrumentation during specification. [ADR-0014](0014-staff-script-isolation.md) sets the workspace boundary and runtime preference. Runtime selection, exact resource limits and enforcement of isolation, including network restrictions, remain open under ARCH-05 and ARCH-10.
+PRE-01 informs the mechanical tool inventory. Define the tool interfaces, feedback format and instrumentation during specification. [ADR-0014](0014-staff-script-isolation.md) sets the workspace boundary and runtime preference. Exact runtime packaging, resource limits and verification of isolation remain open under ARCH-05 and ARCH-10.

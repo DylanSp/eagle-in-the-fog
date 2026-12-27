@@ -1,18 +1,17 @@
 # ADR-0016 — Application structure and backend stack
 
-Accepted 26 December 2026 · D1 · ARCH-01–03, ARCH-05–06, AG-05, MVP-02
+Accepted 26 December 2026 · Amended 27 December 2026 · D1 · ARCH-01–03, ARCH-05–06, AG-05, MVP-02
 
 ## Applications
 
-Keep one repository and one Go module with pinned dependencies. Build five separate executables following the [participant boundaries](0010-trust-model.md) and [infrastructure access rules](0015-security-verification.md).
+Keep one repository and one Go module with pinned dependencies. Build four separate executables following the [participant boundaries](0010-trust-model.md) and [infrastructure access rules](0015-security-verification.md).
 
 | Executable | Responsibility |
 |---|---|
 | Local launcher | Provision and manage campaign infrastructure with operator credentials. |
 | Adjudicator | Own authoritative world state, sequence authoritative operations and coordinate hourly decisions and mechanical resolution in one modular application. |
 | Commander | Run the autonomous decision cycle in each command's Sprite. Army and corps commanders use the same executable with role-specific instructions and tools. |
-| GHQ | Manage player interaction, staff scheduling, approvals and delegation for the shared GHQ participant. |
-| Analytical service | Manage the dedicated workspace and execute restricted jobs under [ADR-0014](0014-staff-script-isolation.md). Python remains the preferred script language. |
+| GHQ | Manage player interaction, staff scheduling, approvals and delegation for the shared GHQ participant. Manage the untrusted [analytical workspace](0014-staff-script-isolation.md) remotely. |
 
 Each participant schedules its own agent work. Build purpose-specific commander and staff workflows. Reuse infrastructure such as gameplay clients and provider adapters where requirements coincide. Keep prompts and scenario resources separate from application code and under version control.
 

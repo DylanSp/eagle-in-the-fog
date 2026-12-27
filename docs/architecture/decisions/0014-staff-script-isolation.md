@@ -1,14 +1,14 @@
 # ADR-0014 — Staff scripting and execution context
 
-Accepted 26 December 2026 · C5 · AG-05, STAFF-01–02, ARCH-03, ARCH-05–08, ARCH-10
+Accepted 26 December 2026 · Amended 27 December 2026 · C5 · AG-05, STAFF-01–02, ARCH-03, ARCH-05–08, ARCH-10
 
 ## Analytical workspace
 
 Keep built-in analytics in each commander's Sprite. Only the chief of staff may develop supplementary scripts. Run them exclusively in a dedicated analytical Sprite, amending [ADR-0013](0013-mechanical-validation.md). This lets staff reuse work across conversations and assignments without exposing GHQ to generated code. The workspace persists within the campaign and can be restored or recreated independently of GHQ and the simulation.
 
-Provide curated tools to create, inspect, edit, run and reuse scripts and manage working files and results. Prefer Python with its standard library and approved calculation libraries. Keep the shell and dependency restrictions of [ADR-0008](0008-agent-tools.md).
+Provide curated tools to create, inspect, edit, run and reuse scripts and manage working files and results. Start with Python and preinstalled approved libraries. Apply the [ADR-0008](0008-agent-tools.md) exception only here. The trusted GHQ harness manages execution remotely. Treat the entire analytical Sprite as untrusted and expendable, including its runtime and persistent files. No trusted in-guest job service or inner container is required. Keep a clean checkpoint after provisioning so a damaged workspace can be reset independently.
 
-GHQ supplies explicit inputs. Retain original information cutoffs on saved campaign data. Give scripts no credentials, connector permissions, independent network access, access to protected GHQ records or mechanical authority. Bound execution and output. Treat returned content as untrusted data.
+GHQ supplies explicit inputs. Keep trusted provenance and original information cutoffs for supplied datasets in GHQ. Give scripts no credentials, connector permissions, independent network access, access to protected GHQ records or mechanical authority. Bound execution and output. Treat returned content as untrusted data.
 
 ## Invocation permissions
 
@@ -20,4 +20,4 @@ Prompt injection may still influence decisions within existing authority. A play
 
 ## Still open
 
-Choose the runtime, execution service, workspace recovery and checkpoint policy, isolation mechanisms and resource limits during implementation design.
+Verify scoped remote execution, host-enforced network denial, resource limits, output bounds and termination. Define workspace operations and recovery details in D6b–D6c.

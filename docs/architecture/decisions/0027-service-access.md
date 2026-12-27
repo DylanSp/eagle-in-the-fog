@@ -1,6 +1,6 @@
 # ADR-0027 — Private transport and credentials
 
-Accepted 27 December 2026 · D5c · ARCH-02, ARCH-05–06, ARCH-09
+Accepted 27 December 2026 · Amended 27 December 2026 · D5c · ARCH-02, ARCH-05–06, ARCH-09
 
 ## Access
 
@@ -10,7 +10,8 @@ Amend [ADR-0011](0011-command-authority.md) and [ADR-0020](0020-hourly-synchroni
 |---|---|---|
 | Commander or GHQ | Adjudicator gameplay API | Per-command campaign token |
 | Adjudicator | Participant notification only | Separate token per destination |
-| GHQ | Analytical job service | Execution token inaccessible to scripts |
+
+GHQ manages the [analytical Sprite](0014-staff-script-isolation.md) through scoped platform operations. No analytical HTTP service, bearer token or verifier resides in the sandbox. Keep all control credentials outside it.
 
 Require encryption for external and database connections. Limit private PostgreSQL access to the adjudicator and its campaign credentials. Preserve authorized connector access by role. Keep Fly administration and provider secrets off gameplay interfaces.
 
