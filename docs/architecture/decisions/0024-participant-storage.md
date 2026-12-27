@@ -10,9 +10,9 @@ Archive [immutable sources](0022-disclosure-delivery.md) and preserve authorizat
 
 ## Concurrency and recovery
 
-Autonomous commanders evaluate sequentially. Concurrent [staff tasks](0004-staff-execution.md) read consistent snapshots and condition updates on the observed revision. Reconsider or abandon conflicting writes. Keep transactions short and outside inference.
+Autonomous commanders evaluate sequentially. Concurrent [staff tasks](0004-staff-execution.md) read consistent snapshots and condition updates on the observed revision. Return current records on stale writes under [ADR-0042](0042-staff-scheduling.md). Keep transactions short and outside inference.
 
-Serialize approvals, grants, revocations and releases within trusted GHQ code. Persist authorization changes transactionally and record each release with its exact outgoing request under [ADR-0021](0021-submission-ordering.md).
+Serialize approvals, grants, revocations and releases within trusted GHQ code. Persist authorization changes transactionally and retain the authorized action queue, eligibility, release records and exact outgoing batches under [ADR-0021](0021-submission-ordering.md).
 
 Persist substantive review progress separately from receipt under [ADR-0037](0037-reasoning-context.md). Apply revision checks to [ADR-0038](0038-working-knowledge.md) map records and retain the full [ADR-0039](0039-staff-conversations.md) player transcript locally. Recovery does not depend on stored model responses.
 

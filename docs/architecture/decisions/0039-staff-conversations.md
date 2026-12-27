@@ -1,6 +1,6 @@
 # ADR-0039 — Staff conversation history and background context
 
-Accepted 27 December 2026 · E3c · ARCH-03–04, AG-03, STAFF-01–02, UX-05
+Accepted 27 December 2026 · Amended 27 December 2026 · E3c · ARCH-03–04, AG-03, STAFF-01–02, UX-05
 
 ## Transcript
 
@@ -14,4 +14,4 @@ Give relevant background tasks such as urgency assessment, dispatch review and m
 
 Preserve distinctions between possibilities, intentions, instructions and issued orders. Summaries cannot replace original instructions or confer [executive authority](0007-ghq-delegation.md). Use ordinary working notes for enduring intentions. Avoid a separately synchronized player-intentions document that could lag behind the conversation.
 
-This lets staff assess a report against a proposal the player just raised. Define thresholds, summary refresh and recent-message limits during scheduling and budget work (E4–E5).
+This lets staff assess a report against a proposal the player just raised. Define thresholds, summary refresh and recent-message limits during budget work (E5).

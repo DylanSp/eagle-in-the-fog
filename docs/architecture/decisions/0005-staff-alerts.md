@@ -1,16 +1,16 @@
 # ADR-0005 — Staff alerts and conversation lifecycle
 
-Accepted 26 December 2026 · B3 · STAFF-03, UX-05, ARCH-03
+Accepted 26 December 2026 · Amended 27 December 2026 · B3 · STAFF-03, UX-05, ARCH-03
 
 ## Decision
 
-Staff judge urgency in context. Routine notifications enter history. Important notifications attract attention without pausing. Urgent alerts appear independently and pause before hourly commitment under [ADR-0002](0002-hourly-decisions.md). Strongly suppress repeat interruptions unless material changes warrant renewed attention.
+Staff judge urgency in context. Routine notifications enter history. Important notifications attract attention without pausing. Urgent alerts appear independently and pause play under [ADR-0002](0002-hourly-decisions.md). Strongly suppress repeat interruptions unless material changes warrant renewed attention.
 
 Dismissal clears an alert without resuming. Resuming implicitly dismisses outstanding urgent staff alerts. Mandatory mechanical decisions independently prevent resumption until resolved.
 
-At most one conversation may be active. An alert leaves it and its pending reply intact. **Discuss** offers to end that conversation and start a new one with the alert as context. Completed conversations remain read-only and cannot resume.
+Allow one active conversation and one outstanding message in it under [ADR-0042](0042-staff-scheduling.md). Termination allows immediate replacement even during cancellation. An alert leaves it and its pending reply intact. **Discuss** offers to end that conversation and start a new one with the alert as context. Completed conversations remain read-only and cannot resume.
 
-On explicit termination, cancel outstanding conversational work where practical. A late result cannot enter a new conversation or authorize an action. Preserve durable knowledge, completed drafts, standing responsibilities and delegated permissions.
+On explicit termination, cancel outstanding conversational work where practical. A terminated conversation cannot deliver replies or initiate executive actions. Preserve durable knowledge, completed drafts, standing responsibilities and delegated permissions.
 
 ## Rationale and follow-up
 

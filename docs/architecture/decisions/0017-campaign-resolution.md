@@ -1,10 +1,10 @@
 # ADR-0017 — Authoritative state and hourly resolution
 
-Accepted 27 December 2026 · D2a–D2b · ARCH-01–02, ARCH-07, TIME-01–02, PRE-01
+Accepted 27 December 2026 · Amended 27 December 2026 · D2a–D2b · ARCH-01–02, ARCH-07, TIME-01–02, PRE-01
 
 ## State ownership
 
-One campaign loop in the [adjudicator](0016-application-structure.md) sequences authoritative operations. Its private database holds the committed state. Use relational records for identities, relationships and constraints, with typed JSON for cohesive structured values. Keep pending decisions separate from the mechanical world. Persist acknowledged changes, including revisions and irrevocable dispatches, even while paused.
+One campaign loop in the [adjudicator](0016-application-structure.md) sequences authoritative operations. Its private database holds the committed state. Use relational records for identities, relationships and constraints, with typed JSON for cohesive structured values. Keep pending decisions separate from the mechanical world. Persist accepted batches even while paused. GHQ owns its queue and pre-submission edits under [ADR-0041](0041-ghq-batches.md).
 
 Load fresh dynamic state into typed Go structures for each hourly resolution. Static geography and scenario data may remain in memory. Recovery reconstructs the campaign from committed records. Retain history for audit and [replay](0019-mechanical-replay.md) without requiring full event sourcing.
 

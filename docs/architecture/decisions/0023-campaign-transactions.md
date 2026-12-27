@@ -1,6 +1,6 @@
 # ADR-0023 — Campaign transactions and restart recovery
 
-Accepted 27 December 2026 · D4a–D4b · ARCH-01–02, ARCH-04, ARCH-06–07, ARCH-10
+Accepted 27 December 2026 · Amended 27 December 2026 · D4a–D4b · ARCH-01–02, ARCH-04, ARCH-06–07, ARCH-10
 
 ## Storage and ownership
 
@@ -19,7 +19,7 @@ Persist phase separately from pause and technical suspension. Use short transact
 | Window commitment | Final inputs including fallbacks and transition to COMMITTED |
 | Hourly resolution | World, RNG state, outcomes, disclosures, snapshot, checksum, clock and phase |
 
-Persist administrative changes and delivery acknowledgments independently. Resolve in memory outside the transaction. Withhold new disclosures until the applicable boundary opens. After an uncertain commit, check durable request or campaign transition identity before retrying.
+Accept or reject each complete batch atomically. Keep the unsent GHQ queue in participant storage under [ADR-0041](0041-ghq-batches.md). Persist administrative changes and delivery acknowledgments independently. Resolve in memory outside the transaction. Withhold new disclosures until the applicable boundary opens. After an uncertain commit, check durable request or campaign transition identity before retrying.
 
 ## Unexpected restart
 

@@ -1,6 +1,6 @@
 # ADR-0034 — Commander reviews and staff inference
 
-Accepted 27 December 2026 · E1a–d · AG-01–02, ARCH-02–04, ARCH-08, ARCH-10, STAFF-01, STAFF-03, MVP-04
+Accepted 27 December 2026 · Amended 27 December 2026 · E1a–d · AG-01–02, ARCH-02–04, ARCH-08, ARCH-10, STAFF-01, STAFF-03, MVP-04
 
 ## Work classes
 
@@ -24,7 +24,7 @@ This preserves initiative during quiet periods and protects intended reviews at 
 
 ## Chief of staff
 
-Require no periodic general reconsideration. Check deadlines deterministically and process relevant midnight developments, due assignments and monitoring under [ADR-0004](0004-staff-execution.md). Group related arrivals where practical. Use substantive reasoning for incoming correspondence, significant observations, intelligence interpretation and potential urgency. Limit optional filtering to routine or redundant developments. Preserve [urgent review before commitment](0009-staff-failure.md) so filtering cannot cost the player an intervention opportunity.
+Require no periodic general reconsideration. Check deadlines deterministically and process relevant midnight developments, due assignments and monitoring under [ADR-0004](0004-staff-execution.md). Group related arrivals where practical. Use substantive reasoning for incoming correspondence, significant observations, intelligence interpretation and potential urgency. Limit optional filtering to routine or redundant developments. Preserve [urgent review before GHQ submission](0009-staff-failure.md) so filtering cannot cost the player an intervention opportunity.
 
 ## Still open
 
