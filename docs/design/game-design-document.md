@@ -362,7 +362,7 @@ All agents have persistent, isolated storage. Use a hybrid knowledge system with
 | Incoming and outgoing correspondence | Original content, timestamps, metadata; append-only source records |
 | Engine observations and patrol reports | Append-only source records |
 | Formation intelligence | Mutable assessments of identified or unidentified formations; source references, reported time, uncertainty |
-| Orders and objectives | Structured records preserving original instructions and subjective interpretations; schema deferred |
+| Orders and objectives | Immutable original instructions with agent-managed interpretations in Markdown under [ADR-0038](../architecture/decisions/0038-working-knowledge.md) |
 | Communication tracking | Dispatches, expected replies, acknowledgments and reporting obligations inferred from received information |
 | Command relationships | Subjective understanding of current appointments and authority |
 | Logistical estimates | Report-derived estimates and provenance |
@@ -371,7 +371,7 @@ All agents have persistent, isolated storage. Use a hybrid knowledge system with
 
 Source records are distinct from interpreted beliefs; incompatible reports can coexist. Agents must not automatically obtain corrections from the authoritative world state. They can maintain their own estimation strategies and additional files.
 
-SQLite plus local files is a reasonable implementation candidate, not a settled storage decision.
+[ADR-0024](../architecture/decisions/0024-participant-storage.md) specifies private SQLite storage, including Markdown documents. [ADR-0038](../architecture/decisions/0038-working-knowledge.md) defines structured GHQ map records.
 
 ## 11. Personal chief of staff
 

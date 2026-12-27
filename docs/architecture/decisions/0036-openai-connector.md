@@ -1,6 +1,6 @@
 # ADR-0036 — OpenAI connector and local inference
 
-Accepted 27 December 2026 · E2c · ARCH-05–06, ARCH-08, ARCH-10, INV-08
+Accepted 27 December 2026 · Amended 27 December 2026 · E2c · ARCH-05–06, ARCH-08, ARCH-10, INV-08
 
 ## Deployment
 
@@ -18,4 +18,4 @@ In [local development](0031-local-development.md), real inference uses direct HT
 
 ## Verification
 
-INV-08 covers gateway compatibility, effective access restrictions and transport. Verify whether Fly can restrict the connector to the single method and path. E3 covers provider data handling. E5 covers recovery and request budgets.
+INV-08 covers gateway compatibility, effective access restrictions and transport. Verify whether Fly can restrict the connector to the single method and path. Include [ADR-0040](0040-response-chains.md) response chaining and isolation in INV-08. E5 covers recovery and request budgets.

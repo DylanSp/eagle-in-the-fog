@@ -1,6 +1,6 @@
 # ADR-0024 — Participant storage and concurrent staff work
 
-Accepted 27 December 2026 · D4a, D4c · AG-03–04, STAFF-02, ARCH-03–05, ARCH-07
+Accepted 27 December 2026 · Amended 27 December 2026 · D4a, D4c · AG-03–04, STAFF-02, ARCH-03–05, ARCH-07
 
 ## Private records
 
@@ -13,5 +13,7 @@ Archive [immutable sources](0022-disclosure-delivery.md) and preserve authorizat
 Autonomous commanders evaluate sequentially. Concurrent [staff tasks](0004-staff-execution.md) read consistent snapshots and condition updates on the observed revision. Reconsider or abandon conflicting writes. Keep transactions short and outside inference.
 
 Serialize approvals, grants, revocations and releases within trusted GHQ code. Persist authorization changes transactionally and record each release with its exact outgoing request under [ADR-0021](0021-submission-ordering.md).
+
+Persist substantive review progress separately from receipt under [ADR-0037](0037-reasoning-context.md). Apply revision checks to [ADR-0038](0038-working-knowledge.md) map records and retain the full [ADR-0039](0039-staff-conversations.md) player transcript locally. Recovery does not depend on stored model responses.
 
 Preserve assignments, instructions, task status, completed artifacts, knowledge updates, conversations and outstanding requests. Reconcile existing effects before restarting interrupted work. Incomplete reasoning, partial model responses and temporary calculations without durable effects can be regenerated.

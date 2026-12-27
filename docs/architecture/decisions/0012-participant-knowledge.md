@@ -1,6 +1,6 @@
 # ADR-0012 — Observations, intelligence and participant knowledge
 
-Accepted 26 December 2026 · C3 · ARCH-05, REC-07, REC-09–10, AG-03, AG-05, BAT-11
+Accepted 26 December 2026 · Amended 27 December 2026 · C3 · ARCH-05, REC-07, REC-09–10, AG-03, AG-05, BAT-11
 
 ## Current state and delivered information
 
@@ -15,6 +15,8 @@ Use independent observation identifiers. Identifiers, metadata, field presence, 
 Under [ADR-0010](0010-trust-model.md), the harness automatically preserves and indexes immutable sources with their provenance. Provide retrieval and storage tools. Agents maintain their own assessments, reconcile contradictions and judge staleness. Support references from assessments to evidence without requiring them. This keeps original evidence available even when commanders disagree about its meaning.
 
 Participants may retain legitimately acquired information throughout the campaign. Expiry ends further disclosures under that entitlement. For example, leaving a battle ends shared tactical updates while preserving earlier observations and results under [ADR-0011](0011-command-authority.md).
+
+[ADR-0038](0038-working-knowledge.md) separates subjective Markdown assessments from structured GHQ map representations. Map edits cannot alter disclosures.
 
 ## Initial intelligence
 

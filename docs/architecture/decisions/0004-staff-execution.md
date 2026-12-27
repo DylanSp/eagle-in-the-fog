@@ -1,6 +1,6 @@
 # ADR-0004 — Staff execution and knowledge freshness
 
-Accepted 26 December 2026 · B1–B2 · ARCH-03, ARCH-04, AG-03, STAFF-01, STAFF-04
+Accepted 26 December 2026 · Amended 27 December 2026 · B1–B2 · ARCH-03, ARCH-04, AG-03, STAFF-01, STAFF-04
 
 ## Responsibilities
 
@@ -16,4 +16,4 @@ Use events and inexpensive hourly checks for due obligations. Resolve potential 
 - Allow at most one additional reasoning pass within the original assignment. If material changes continue, qualify the answer. Do not continually reassess completed advice unless assigned to monitor it.
 - Display each reply in full after generation and checks. No token streaming. Use a discreet simulated information cutoff such as *Assessment as of 0900*.
 
-This bounds delays and avoids presenting partial advice while intelligence changes. See [ADR-0008](0008-agent-tools.md) for scripting and [ADR-0009](0009-staff-failure.md) for recovery policy. Scheduling, model choice, storage and recovery mechanisms remain open (ARCH-03, ARCH-07, ARCH-08, ARCH-10).
+This bounds delays and avoids presenting partial advice while intelligence changes. See [ADR-0008](0008-agent-tools.md) for scripting and [ADR-0009](0009-staff-failure.md) for recovery policy. [ADR-0039](0039-staff-conversations.md) supplies shared conversation context to independent tasks. Use a separate [ADR-0040](0040-response-chains.md) response chain per reasoning cycle. Scheduling and recovery budgets remain open (ARCH-03, ARCH-10).
