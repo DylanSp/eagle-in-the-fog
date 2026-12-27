@@ -21,10 +21,10 @@ Keep authoritative simulation types private to the adjudicator. Construct separa
 
 Prefer the Go standard library and add focused dependencies where useful. Script builds and tests, version applications and the gameplay protocol, and detect incompatible deployments. Deploy compiled Linux binaries directly to Sprites with only the resources each role needs.
 
-Target native launcher execution first. Support container packaging through configurable paths, credentials and listening addresses without requiring a desktop or host-specific shell tools.
+Distribute the launcher through Docker Compose under [ADR-0026](0026-campaign-provisioning.md). Keep native development builds usable with configurable paths, credentials and listening addresses.
 
 ## Rationale and follow-up
 
 Separate binaries keep administrative and simulation code out of participant deployments. One toolchain reduces build work and lets estimates and adjudication use the same calculations. Explicit disclosure records keep new world fields private by default.
 
-D2–D4 cover state, randomness, protocols and persistence. PRE-01 still gates foundational mechanical models. [ADR-0026](0026-campaign-provisioning.md) and [ADR-0028](0028-campaign-lifecycle.md) cover provisioning and wakefulness. [ADR-0031](0031-local-development.md) selects Docker Compose for development. Container packaging for launcher distribution remains optional. [ADR-0030](0030-analytical-recovery.md) covers analytical execution and recovery. Provider integrations and frontend technology remain for E and F.
+D2–D4 cover state, randomness, protocols and persistence. PRE-01 still gates foundational mechanical models. [ADR-0026](0026-campaign-provisioning.md) and [ADR-0028](0028-campaign-lifecycle.md) cover provisioning and wakefulness. [ADR-0031](0031-local-development.md) selects Docker Compose for development. [ADR-0030](0030-analytical-recovery.md) covers analytical execution and recovery. Provider integrations and frontend technology remain for E and F.
