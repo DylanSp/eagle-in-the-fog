@@ -1,6 +1,6 @@
 # ADR-0015 — Infrastructure access and MVP security verification
 
-Accepted 26 December 2026 · C6–C7 · ARCH-01–03, ARCH-05–10, MVP-02
+Accepted 26 December 2026 · Amended 27 December 2026 · C6–C7 · ARCH-01–03, ARCH-05–10, MVP-02
 
 ## Access and external services
 
@@ -26,9 +26,9 @@ Hide other commanders' processing and submission status, including in progress i
 ## MVP acceptance criteria
 
 - Automate deterministic authorization and isolation tests. Reject cross-command reads, impersonation and unauthorized actions. Verify loss of tactical control on handover and loss of live visibility on departure while preserving received records.
-- Compare paired worlds differing only in hidden state. Hold seeds, participant knowledge, entitlements, scripted actions, query order and simulated phases constant. Until authorized disclosure, require equivalent deterministic observations, available actions, validation, estimates, API metadata and deterministically assembled model inputs. Run no LLM or decision model. Investigate changes in RNG draw order or count before diagnosing a leak (ARCH-01).
+- Compare paired worlds differing only in hidden state at equivalent decision boundaries. Hold participant knowledge, entitlements, scripted requests and query order constant. Require equivalent deterministic observations, available actions, validation, estimates, API metadata and assembled model inputs for equivalent permitted outcomes. Run no LLM or decision model. Control individual rolls where needed. Different worlds need not evolve identically under a shared seed because hidden events can consume draws. Verify identical-input replay separately under [ADR-0019](0019-mechanical-replay.md).
 - Integration-test GHQ permissions and recovery. Revocation blocks pending autonomous releases. Reconcile uncertain dispatch acceptance without duplicates. Malicious content cannot grant tools or executive authority.
 - Test deployed Sprite connectivity, credential isolation and script restrictions. Verify denied access to protected files, credentials, networks, connectors and adjudication, and termination of runaway scripts.
 - Separately run a small set of adversarial model playtests with misleading correspondence and prompt injection. Assess behavior without expecting identical model outputs.
 
-Comprehensive penetration testing, sophisticated timing analysis and formal verification fall outside MVP scope. Discussion D covers provisioning, network configuration, credential lifecycle and RNG design. Discussion E covers provider isolation, retention and connector selection. Detailed fixtures remain under MVP-02.
+Comprehensive penetration testing, sophisticated timing analysis and formal verification fall outside MVP scope. D5 covers provisioning, network configuration and credential lifecycle. Discussion E covers provider isolation, retention and connector selection. Detailed fixtures remain under MVP-02.
