@@ -9,11 +9,13 @@ Deny unnecessary connectivity by default. Restrict connectors by Sprite and oper
 | Component | Permitted access |
 |---|---|
 | Local launcher | Operator provisioning and management facilities |
-| Adjudicator | Authoritative storage and required infrastructure services |
+| Adjudicator | Authoritative storage, required infrastructure and private participant wake services under [ADR-0020](0020-hourly-synchronization.md) |
 | Commander harness | Restricted gameplay API and authorized inference services |
 | GHQ | Commander access plus the analytical execution service and authenticated player interface |
 | Analytical Sprite | Receive GHQ jobs and return results under [ADR-0014](0014-staff-script-isolation.md) |
 | Player client | Authenticated GHQ gameplay interface only |
+
+Only the adjudicator may invoke participant wake services. They accept notifications only and expose no gameplay data, arbitrary task execution or administration.
 
 Build model context solely from information available to the invoking participant. Never supply hidden world state for gameplay reasoning. Sharing provider credentials is acceptable only where the application and provider isolate requests, conversation history, external storage and retrieval by participant. Never share provider conversation state across commands or allow external services to bypass simulated communication. Treat model and connector results as untrusted.
 
@@ -27,7 +29,7 @@ Hide other commanders' processing and submission status, including in progress i
 
 - Automate deterministic authorization and isolation tests. Reject cross-command reads, impersonation and unauthorized actions. Verify loss of tactical control on handover and loss of live visibility on departure while preserving received records.
 - Compare paired worlds differing only in hidden state at equivalent decision boundaries. Hold participant knowledge, entitlements, scripted requests and query order constant. Require equivalent deterministic observations, available actions, validation, estimates, API metadata and assembled model inputs for equivalent permitted outcomes. Run no LLM or decision model. Control individual rolls where needed. Different worlds need not evolve identically under a shared seed because hidden events can consume draws. Verify identical-input replay separately under [ADR-0019](0019-mechanical-replay.md).
-- Integration-test GHQ permissions and recovery. Revocation blocks pending autonomous releases. Reconcile uncertain dispatch acceptance without duplicates. Malicious content cannot grant tools or executive authority.
+- Integration-test GHQ permissions and recovery. Verify revocation blocks unreleased work and preserves durable releases. Reconcile uncertain dispatch acceptance without duplicates. Malicious content cannot grant tools or executive authority.
 - Test deployed Sprite connectivity, credential isolation and script restrictions. Verify denied access to protected files, credentials, networks, connectors and adjudication, and termination of runaway scripts.
 - Separately run a small set of adversarial model playtests with misleading correspondence and prompt injection. Assess behavior without expecting identical model outputs.
 

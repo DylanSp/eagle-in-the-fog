@@ -28,4 +28,4 @@ Staff may recommend HQ movements and tactical decisions. GHQ associates the pros
 
 Separating identity from authority avoids credential changes at handover. Shared visibility simplifies reporting without a human umpire. Structured proposals reduce player input while preserving player control.
 
-Defer credential provisioning, storage, rotation, transport configuration and release races to Discussion D, and proposal presentation to F. PRE-01 informs participation, succession, round ordering and exact tactical disclosures (BAT-05–06, BAT-08, BAT-11).
+[ADR-0021](0021-submission-ordering.md) governs release ordering. D5 covers credential provisioning, storage, rotation and transport configuration. F covers proposal presentation. PRE-01 informs participation, succession, round ordering and exact tactical disclosures (BAT-05–06, BAT-08, BAT-11).

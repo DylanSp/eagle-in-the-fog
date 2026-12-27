@@ -1,0 +1,17 @@
+# ADR-0020 — Participant invocation and hourly synchronization
+
+Accepted 27 December 2026 · D3a–D3b · ARCH-02–03, ARCH-05–06, ARCH-10, AG-01
+
+## Invocation
+
+Use HTTPS and JSON. At each hourly boundary prepare private disclosures and concurrently notify each participant, including GHQ, through a private wake service. Send no gameplay data. Acknowledgment confirms only notification receipt. Participants authenticate to the adjudicator to retrieve work and submit decisions. They can also [reconnect](0022-disclosure-delivery.md) without a notification.
+
+This lets idle commanders sleep while preserving one gameplay API. Keep participants awake while working. D5 defines grants, credentials and lifecycle controls.
+
+## Commitment
+
+Every autonomous commander evaluates the hour, even without inference. Validate one complete mechanical batch together against the applicable boundary. Allow bounded corrections before acceptance. An accepted batch is final. Explicit continuation suffices only when all mandatory decisions are satisfied. Apply [ADR-0003](0003-agent-failure-policy.md) on failure. Conference rules remain open (TRA-04–06).
+
+GHQ signals readiness separately from individual submissions. Account for queued actions, due obligations, urgency assessment, required pauses and mandatory human decisions before commitment. Apply [staff recovery](0009-staff-failure.md) if necessary. Ordinary conversation, routine maintenance and supplementary analysis need not block advancement. Preserve the independent [player intervention window](0002-hourly-decisions.md) and hide others' progress.
+
+Commit only when all required responses are complete and play is unpaused. Resolve the hour atomically, then wait as needed for the playback ceiling before opening the next window. A pause during collection permits current evaluations and submissions to finish. A pause during resolution takes effect before the next window. Autonomous commanders otherwise idle between windows. Staff assignments may continue during pauses while simulated deadlines remain frozen.

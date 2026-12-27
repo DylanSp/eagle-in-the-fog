@@ -1,6 +1,6 @@
 # ADR-0002 — Hourly decisions and player intervention
 
-Accepted 25 December 2026 · Amended 26 December 2026 · ARCH-02, ARCH-04
+Accepted 25 December 2026 · Amended 27 December 2026 · ARCH-02, ARCH-04
 
 ## Decision
 
@@ -9,7 +9,7 @@ At the start of each simulated hour, publish each participant's permitted observ
 The player's opportunity to act can close before the adjudicator finishes collecting other decisions.
 
 - **Ordinary play.** Submit previously queued actions automatically. Queue new approvals and direct actions for the next available window. Routine correspondence arrives normally. There is no hourly reaction interval or configurable pause on receipt.
-- **Decision pause.** An urgent staff alert or mandatory human decision pauses play before commitment. The player may act immediately and revise or withdraw uncommitted actions for that hour, subject to the correspondence rule below. Required decisions must be answered before resuming.
+- **Decision pause.** An urgent staff alert or mandatory human decision pauses play before commitment. The player may act immediately and revise or withdraw eligible uncommitted actions for that hour under [ADR-0021](0021-submission-ordering.md). Required decisions must be answered before resuming.
 - **Manual pause.** Stop advancement for deliberation. A manual pause preserves an open opportunity but cannot reopen a closed one. An urgent staff alert during a manual pause can still grant current-hour intervention before commitment.
 
 ## Correspondence approval (amended 26 December 2026)
@@ -21,6 +21,12 @@ The player's decision window at the moment of approval determines whether a disp
 
 Show the intended mechanical dispatch hour and whether withdrawal is still possible. Countermanding an irrevocable order requires a separate dispatch subject to ordinary courier rules.
 
+## Issuance and rollover (amended 27 December 2026)
+
+Staff movement proposals remain editable drafts. Direct issuance or explicit player approval of an exact HQ movement instruction makes it immediately irrevocable, even during a decision pause. Countermand it with another mechanical instruction. Tactical deployments remain revisable until commitment.
+
+Delayed ordinary correspondence and HQ movement roll forward unchanged. For player-approved correspondence, commitment of the original approval window ends any withdrawal right even if departure slips. Independent staff dispatches become irrevocable at [durable GHQ release](0007-ghq-delegation.md).
+
 ## Rationale and example
 
 A timed reaction interval would reward reflexes. Keeping player input open until the slowest agent responds would let inference latency change dispatch timing.
@@ -29,4 +35,4 @@ The amendment prevents newly received intelligence from retroactively changing a
 
 ## Dependencies
 
-Staff escalation and review follow [ADR-0004](0004-staff-execution.md), [ADR-0005](0005-staff-alerts.md) and [ADR-0006](0006-correspondence-review.md). Submission races (ARCH-04), recovery details (ARCH-10), authorized conferences (TRA-04–06) and detailed mechanical phase ordering (PRE-01, TIME-01) remain open.
+Staff escalation and review follow [ADR-0004](0004-staff-execution.md), [ADR-0005](0005-staff-alerts.md) and [ADR-0006](0006-correspondence-review.md). [ADR-0020](0020-hourly-synchronization.md) and [ADR-0021](0021-submission-ordering.md) govern synchronization and races. Recovery details (ARCH-10), authorized conferences (TRA-04–06) and detailed mechanical phase ordering (PRE-01, TIME-01) remain open.

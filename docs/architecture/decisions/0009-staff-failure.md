@@ -26,4 +26,4 @@ After a broad outage, restore staff knowledge and responsibilities, reconcile in
 
 ## Still open
 
-Define retry budgets, the urgency assessment deadline, thresholds for persistent failure and the mechanism for reconciling uncertain submissions. Technical notices must reveal only the player's own staff and permitted GHQ information.
+Define retry budgets, the urgency assessment deadline, thresholds for persistent failure. Reconcile uncertain submissions under [ADR-0021](0021-submission-ordering.md). Technical notices must reveal only the player's own staff and permitted GHQ information.

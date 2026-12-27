@@ -1,6 +1,6 @@
 # ADR-0007 — GHQ authority and independent correspondence
 
-Accepted 26 December 2026 · B5 · STAFF-02, ARCH-04, ARCH-05, UX-02
+Accepted 26 December 2026 · Amended 27 December 2026 · B5 · STAFF-02, ARCH-04, ARCH-05, UX-02
 
 ## Authority boundary
 
@@ -19,6 +19,8 @@ The confirmation must state the breadth and duration of the grant. Example wordi
 > The chief of staff may send messages, including operational orders, on your behalf without asking you to approve each one. This permission applies generally across assignments and conversations. It remains active after this conversation ends until you revoke it.
 
 Keep responsibilities inspectable, including the original instructions and staff interpretation. Ending a task or conversation does not revoke general permission. Provide a dedicated revocation control. Check current authority before autonomous release, including for work already underway. Revocation blocks further autonomous releases and respects [irrevocable dispatches](0002-hourly-decisions.md).
+
+GHQ serializes revocation and release locally. Revocation before durable authorized release blocks sending. Release makes the dispatch immediately irrevocable even during a decision pause or before adjudicator acceptance. Later revocation cannot cancel it. Countermand by separate dispatch. Follow [ADR-0021](0021-submission-ordering.md) for retries and definitive failure.
 
 ## Trade-off
 

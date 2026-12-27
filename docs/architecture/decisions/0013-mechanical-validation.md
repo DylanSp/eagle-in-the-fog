@@ -18,4 +18,4 @@ The adjudicator and harnesses may share deterministic calculation libraries with
 
 Under [ADR-0002](0002-hourly-decisions.md), keep pending decisions and individual submission status private from other participants. Validation must be independent of others' uncommitted actions. Acceptance confirms receipt and validity without forecasting the outcome. Accept independently legal marches through the same junction and resolve conflicts mechanically after commitment. Submission order must confer no intelligence advantage.
 
-Authorized conferences remain subject to their own gameplay rules (TRA-04–06). Detailed validation constraints and conflict resolution await PRE-01. Submission races, script isolation mechanisms and the choice of shared libraries remain open.
+Authorized conferences remain subject to their own gameplay rules (TRA-04–06). Detailed validation constraints and conflict resolution await PRE-01. [ADR-0021](0021-submission-ordering.md) governs submission races. Script isolation mechanisms and specific calculation libraries remain open.

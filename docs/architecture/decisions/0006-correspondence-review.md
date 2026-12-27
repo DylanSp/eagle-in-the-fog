@@ -22,4 +22,4 @@ Ordinarily flag overdue replies without pausing. Escalate when context warrants.
 
 ## Rationale and follow-up
 
-Preserve player control while catching timing mistakes. Playtest excessive interventions and reconsider contextual warnings if intrusive (MVP-04). Estimation formulas and submission races remain open.
+Preserve player control while catching timing mistakes. Playtest excessive interventions and reconsider contextual warnings if intrusive (MVP-04). Estimation formulas remain open. See [ADR-0021](0021-submission-ordering.md) for races.
