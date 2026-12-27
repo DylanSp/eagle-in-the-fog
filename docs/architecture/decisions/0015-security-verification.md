@@ -33,4 +33,4 @@ Hide other commanders' processing and submission status, including in progress i
 - Test deployed Sprite connectivity, credential isolation and script restrictions. Verify denied access to protected files, credentials, networks, connectors and adjudication, and termination of runaway scripts.
 - Separately run a small set of adversarial model playtests with misleading correspondence and prompt injection. Assess behavior without expecting identical model outputs.
 
-Comprehensive penetration testing, sophisticated timing analysis and formal verification fall outside MVP scope. D5 covers provisioning, network configuration and credential lifecycle. Discussion E covers provider isolation, retention and connector selection. Detailed fixtures remain under MVP-02.
+Comprehensive penetration testing, sophisticated timing analysis and formal verification fall outside MVP scope. [ADR-0026](0026-campaign-provisioning.md) and [ADR-0027](0027-service-access.md) cover provisioning, network configuration and credential lifecycle. Discussion E covers provider isolation, retention and connector selection. Detailed fixtures remain under MVP-02.

@@ -1,12 +1,12 @@
 # ADR-0011 — Participant identity and command authority
 
-Accepted 26 December 2026 · C2 · ARCH-04–05, ARCH-09, AG-04, COM-05, BAT-06, BAT-11, STAFF-02
+Accepted 26 December 2026 · Amended 27 December 2026 · C2 · ARCH-04–05, ARCH-09, AG-04, COM-05, BAT-06, BAT-11, STAFF-02
 
 ## Identity and access
 
 Under [ADR-0010](0010-trust-model.md), each organizational command has one participant identity for the campaign. Officer identity, model changes, Sprite replacement and battlefield appointments do not change it.
 
-Use Fly private service grants and encrypted transport. The harness authenticates with a distinct, randomly generated opaque bearer credential scoped to one participant and campaign. Keep credentials out of model and script access. The adjudicator derives identity from authentication, checks current authority independently on every request and reveals no campaign information on authentication failure. Credentials can be replaced or revoked without changing identity.
+Use Fly private service grants. [ADR-0027](0027-service-access.md) permits plain HTTP between privately connected Sprites and requires encryption for external and database connections. The harness authenticates with a distinct, randomly generated opaque bearer credential scoped to one participant and campaign. Keep credentials out of model and script access. The adjudicator derives identity from authentication, checks current authority independently on every request and reveals no campaign information on authentication failure. Credentials can be replaced or revoked without changing identity.
 
 ## Command and correspondence
 
@@ -28,4 +28,4 @@ Staff may recommend HQ movements and tactical decisions. GHQ associates the pros
 
 Separating identity from authority avoids credential changes at handover. Shared visibility simplifies reporting without a human umpire. Structured proposals reduce player input while preserving player control.
 
-[ADR-0021](0021-submission-ordering.md) governs release ordering. D5 covers credential provisioning, storage, rotation and transport configuration. F covers proposal presentation. PRE-01 informs participation, succession, round ordering and exact tactical disclosures (BAT-05–06, BAT-08, BAT-11).
+[ADR-0021](0021-submission-ordering.md) governs release ordering. [ADR-0027](0027-service-access.md) governs credentials and transport. F covers proposal presentation. PRE-01 informs participation, succession, round ordering and exact tactical disclosures (BAT-05–06, BAT-08, BAT-11).

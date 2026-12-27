@@ -1,12 +1,12 @@
 # ADR-0020 — Participant invocation and hourly synchronization
 
-Accepted 27 December 2026 · D3a–D3b · ARCH-02–03, ARCH-05–06, ARCH-10, AG-01
+Accepted 27 December 2026 · Amended 27 December 2026 · D3a–D3b · ARCH-02–03, ARCH-05–06, ARCH-10, AG-01
 
 ## Invocation
 
-Use HTTPS and JSON. At each hourly boundary prepare private disclosures and concurrently notify each participant, including GHQ, through a private wake service. Send no gameplay data. Acknowledgment confirms only notification receipt. Participants authenticate to the adjudicator to retrieve work and submit decisions. They can also [reconnect](0022-disclosure-delivery.md) without a notification.
+Use JSON over private HTTP between Sprites under [ADR-0027](0027-service-access.md). At each hourly boundary prepare private disclosures and concurrently notify each participant, including GHQ, through a private wake service. Send no gameplay data. Acknowledgment confirms only notification receipt. Participants authenticate to the adjudicator to retrieve work and submit decisions. They can also [reconnect](0022-disclosure-delivery.md) without a notification.
 
-This lets idle commanders sleep while preserving one gameplay API. Keep participants awake while working. D5 defines grants, credentials and lifecycle controls.
+This lets idle commanders sleep while preserving one gameplay API. Keep participants awake while working. [ADR-0028](0028-campaign-lifecycle.md) governs wakefulness and lifecycle.
 
 ## Commitment
 

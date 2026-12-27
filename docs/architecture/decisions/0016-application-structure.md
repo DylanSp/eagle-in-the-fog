@@ -28,4 +28,4 @@ Target native launcher execution first. Support container packaging through conf
 
 Separate binaries keep administrative and simulation code out of participant deployments. One toolchain reduces build work and lets estimates and adjudication use the same calculations. Explicit disclosure records keep new world fields private by default.
 
-D2–D4 cover state, randomness, protocols and persistence. PRE-01 still gates foundational mechanical models. Define wake-up and provisioning in D3 and D5. Evaluate optional Docker distribution and local development in D5 and D7. D6 covers script isolation. Provider integrations and frontend technology remain for E and F.
+D2–D4 cover state, randomness, protocols and persistence. PRE-01 still gates foundational mechanical models. [ADR-0026](0026-campaign-provisioning.md) and [ADR-0028](0028-campaign-lifecycle.md) cover provisioning and wakefulness. Evaluate optional Docker distribution and local development in D7. D6 covers script isolation. Provider integrations and frontend technology remain for E and F.
