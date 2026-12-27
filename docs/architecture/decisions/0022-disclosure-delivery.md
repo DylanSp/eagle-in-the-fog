@@ -14,4 +14,4 @@ Track durable receipt separately from issuance. Return unacknowledged unsolicite
 
 After restart authenticate, retrieve outstanding events, permitted current state, decision requirements and own submission and commitment status. Reconcile with private records before resuming. [Notifications](0020-hourly-synchronization.md) are advisory.
 
-D4 covers backups and whether to automate archive reconstruction. Respect original receipt and access boundaries. The log cannot recover private beliefs, plans or GHQ authorization.
+[ADR-0025](0025-campaign-backups.md) defers automated archive reconstruction. Respect original receipt and access boundaries. The log cannot recover private beliefs, plans or GHQ authorization.

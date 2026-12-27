@@ -18,4 +18,4 @@ Present all newly arising decisions at the next hourly boundary. Contact during 
 
 ## Rationale and follow-up
 
-Reloading avoids cache drift. Accepting up to an hour of delay avoids intermediate decision stages and lets recovery repeat unfinished resolution from committed inputs. PRE-01 still gates state models, phase order and within-hour interaction rules. D3 covers synchronization and races. D4 covers database selection, transactions and recovery.
+Reloading avoids cache drift. Accepting up to an hour of delay avoids intermediate decision stages and lets recovery repeat unfinished resolution from committed inputs. PRE-01 still gates state models, phase order and within-hour interaction rules. D3 covers synchronization and races. [ADR-0023](0023-campaign-transactions.md) defines database ownership, transactions and recovery.
