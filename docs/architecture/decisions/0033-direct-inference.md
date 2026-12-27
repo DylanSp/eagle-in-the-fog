@@ -6,4 +6,4 @@ Use provider APIs directly through Fly Sprites connectors for deployed inference
 
 Direct integration preserves native tool, reasoning and usage controls and reduces the number of services handling private inputs. It avoids an additional common failure dependency and leaves recovery decisions with our harnesses. Accept separate accounts and integration work per provider. Measure latency before drawing performance conclusions.
 
-E2 will select candidates and verify gateway compatibility, access, quotas and pricing. E3 covers provider retention, caching and participant isolation. E5 covers budgets and recovery. No provider or decision model is selected.
+[ADR-0035](0035-model-assignments.md) selects initial models and defers Jev. Verify gateway compatibility, access, quotas and pricing. E3 covers provider retention, caching and participant isolation. E5 covers budgets and recovery.
