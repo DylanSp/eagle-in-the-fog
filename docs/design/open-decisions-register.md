@@ -1,7 +1,7 @@
 # Napoleonic Campaign & Chief of Staff
 ## Open Decisions Register
 
-**Version:** 0.32 — Development strategy, investigations and implementation sequence
+**Version:** 0.33 — Hack-mas scope, showcase and delivery
 
 **Date:** 28 December 2026
 **Companion:** [Game Design Document](game-design-document.md)
@@ -15,7 +15,8 @@ Each item has a stable identifier for use in future specifications and engineeri
 | Status | Meaning |
 |---|---|
 | Open | A decision or investigation is necessary. |
-| Partial | An ADR records the agreed portion. The remaining questions are open. |
+| Partial | An ADR or planning document records the agreed portion. The remaining questions are open. |
+| Resolved | The decision is recorded and retained here for traceability. |
 | Provisional | A preferred approach exists but is not final. |
 | Deferred | Not necessary for the initial implementation unless deliberately reprioritized. |
 
@@ -35,9 +36,9 @@ Status and priority should be updated as decisions are made, with the selected a
 | PRE-01 | Open / Gate | Complete Flight of the Eagle (FotE) rules review | Review the relevant full reference rules before finalizing the engine specification. The user will provide exact details where needed. Inventory rule inputs, required state, update timings, outputs, exceptions and discretionary judgments. |
 | PRE-02 | Open / Gate | Adaptation boundaries and materials | Record each intended adaptation, including hex geography and removal of discretionary umpiring. Confirm permission for any direct reuse of protected materials; independently author implementation, terminology, scenario data and assets where appropriate. Historical facts may inform original scenarios. |
 | PRE-03 | Open / Gate | Foundational state and dependencies | Use the rules review to establish division and corps state, formation representation, time and authority boundaries, information restrictions and interactions before simplifying numerical rules. |
-| PRE-04 | Open / Design | Mechanics and implementation cut line | Classify each rule as retained in concept, adapted, initially simplified or deferred. Balance costs and gameplay value after PRE-01–03. |
-| PRE-05 | Partial / Design | Technical architecture discussion | Discussions A–E are complete at the policy level. F1–F3 are complete. F4 remains pending. Track open feasibility work under INV-01–09. |
-| PRE-06 | Open / Design | Showcase selection | Review simpler reference campaigns and select a manageable historical subject; use original or authorized scenario materials. Build minimal fictional fixtures regardless of showcase choice. |
+| PRE-04 | Partial / Design | Mechanics and implementation cut line | [F4a](../planning/hackathon-delivery.md) requires consumption, resupply, shortage consequences and mechanical combat to preserve operational stakes. Simpler combat is acceptable. Classify each rule as retained in concept, adapted, initially simplified or deferred. Balance costs and gameplay value after PRE-01–03. |
+| PRE-05 | Resolved / Design | Technical architecture discussion | Discussions A–F are complete at the policy level. The [ADRs](../architecture/decisions/) and [planning documents](../planning/implementation-plan.md) guide incremental specifications and implementation. Track open feasibility work under INV-01–09. |
+| PRE-06 | Partial / Design | Showcase selection | [F4b](../planning/hackathon-delivery.md) targets two or three corps per side and a logistics decision. Select during PRE-01. Keep a fictional fallback to protect rehearsal time. Review simpler reference campaigns and select a manageable historical subject; use original or authorized scenario materials. Build minimal fictional fixtures regardless of showcase choice. |
 
 **Required outputs of the rules review**
 
@@ -166,7 +167,7 @@ The following items are **tracked separately from the high-level gameplay discus
 
 ### Outstanding feasibility investigations (D7c, E2c, E6c)
 
-Verify these assumptions before substantial work depends on them. Follow the [F3 investigation plan](../planning/feasibility-investigations.md) for sequencing and supervision. F4 determines showcase scope (MVP-01). Risk indicates implementation uncertainty. All nine remain open.
+Verify these assumptions before substantial work depends on them. Follow the [F3 investigation plan](../planning/feasibility-investigations.md) for sequencing and supervision. See [F4 delivery priorities](../planning/hackathon-delivery.md) (MVP-01). Risk indicates implementation uncertainty. All nine remain open.
 
 | ID | Status / priority | Risk and related decisions | What to verify |
 |---|---|---|---|
@@ -194,9 +195,9 @@ The accepted player experience requires ordinary conversations to continue while
 | UX-04 | Partial / Design | Temporary overlay lifecycle | [ADR-0038](../architecture/decisions/0038-working-knowledge.md) Separate persistent intelligence from temporary illustrations. Conversation-scope by default, aggressive cleanup, replacement/expiration, individual or clear-all dismissal. [ADR-0052](../architecture/decisions/0052-operational-map.md) Require bounded simulated lifetimes outside conversations to limit clutter. Tune expiry values. |
 | UX-05 | Partial / Design | Conversation and urgent alert lifecycle | [ADR-0005](../architecture/decisions/0005-staff-alerts.md) One active conversation with permanent read-only history avoids stale resumption. Alerts preserve active work. [ADR-0039](../architecture/decisions/0039-staff-conversations.md) Keep complete structured transcripts in SQLite and summarize older exchanges beyond a configurable threshold. [ADR-0042](../architecture/decisions/0042-staff-scheduling.md) Prevent overlapping requests in a conversation and allow immediate replacement after termination. [ADR-0051](../architecture/decisions/0051-command-workspace.md) [ADR-0053](../architecture/decisions/0053-campaign-controls.md) Link permitted artifacts and preserve work during urgent banners. List outstanding decisions and require explicit resumption. Refine grouping in playtests. |
 | UX-06 | Partial / Design | Tactical interface | [ADR-0053](../architecture/decisions/0053-campaign-controls.md) Share structured controls for direct and staff-proposed decisions. Show sectors and reserves subject to tactical visibility and authority changes. Specify detailed controls and simultaneous actions after PRE-01. |
-| MVP-01 | Partial / Design | Milestones and estimates | The [implementation plan](../planning/implementation-plan.md) prioritizes DEV-01–04 alongside review and defines DEV-05–07 and provisional VS-01–06 to exercise staff and distributed integration early. Revisit scope and estimates after F4 and PRE-01–04. |
+| MVP-01 | Partial / Design | Milestones and estimates | The [implementation plan](../planning/implementation-plan.md) prioritizes DEV-01–04 alongside review and defines DEV-05–07 and provisional VS-01–06 to exercise staff and distributed integration early. Use [F4 checkpoints](../planning/hackathon-delivery.md) with a later freeze for additional implementation time. Revisit estimates after INV-08 and PRE-01–04. |
 | MVP-02 | Partial / Design | Test strategy | [ADR-0015](../architecture/decisions/0015-security-verification.md) Automate authorization and visibility tests, integrate GHQ recovery tests, verify deployed Sprite restrictions and run separate adversarial model playtests. [ADR-0019](../architecture/decisions/0019-mechanical-replay.md) Compare deterministic participant outputs at equivalent boundaries without inference. Control rolls as needed. Allow stochastic divergence between different worlds. Verify identical-input replay using hourly checksums. [ADR-0031](../architecture/decisions/0031-local-development.md) Run local campaigns in containers with optional real inference. [ADR-0032](../architecture/decisions/0032-deterministic-testing.md) Reuse playable scenarios unchanged. Go tests supply scripted actions, simulated model responses, controls and assertions. [ADR-0030](../architecture/decisions/0030-analytical-recovery.md) Verify deployed limits and recovery. [ADR-0046](../architecture/decisions/0046-agent-evaluation.md) Automate objective assertions and use human review for operational judgment on repeatable fixtures. Defer benchmarking infrastructure and LLM grading. [ADR-0050](../architecture/decisions/0050-player-recovery.md) Test cutoff races, browser retries, takeover and disconnect recovery. The [development strategy](../planning/development-strategy.md) stages fixtures and verification at handoff, merge and release. Specify mechanical expectations after PRE-01 and cover isolated staff failures, broad suspension and uncertain dispatch acceptance. |
-| MVP-03 | Partial / Design | Showcase success criteria | [ADR-0001](../architecture/decisions/0001-campaign-pacing.md) targets 1–2 hours per seven-day campaign and a short demonstration of one major staff-assisted decision. [ADR-0046](../architecture/decisions/0046-agent-evaluation.md) Require isolation, authorization, validation, enforced limits, reliable recovery, deterministic offline replay and restricted deployed inference. Select the historical subject, scope, authorized or original data, starting conditions and demo sequence showing coordination challenges. |
+| MVP-03 | Partial / Design | Showcase success criteria | [ADR-0001](../architecture/decisions/0001-campaign-pacing.md) targets 1–2 hours per seven-day campaign and a short demonstration of one major staff-assisted decision. [ADR-0046](../architecture/decisions/0046-agent-evaluation.md) Require isolation, authorization, validation, enforced limits, reliable recovery, deterministic offline replay and restricted deployed inference. [F4](../planning/hackathon-delivery.md) sets acceptance criteria and a 3–5 minute recording around one logistics-sensitive decision. Full campaign completion can follow. Select the subject, data and starting conditions, then verify and rehearse. |
 | MVP-04 | Partial / Test | Playtesting priorities | Follow the [staged evaluation plan](../planning/development-strategy.md) with explicit human authorization for every real-model exercise. Playtesting and tuning remain open. [ADR-0034](../architecture/decisions/0034-inference-cycles.md) [ADR-0037](../architecture/decisions/0037-reasoning-context.md) [ADR-0042](../architecture/decisions/0042-staff-scheduling.md) [ADR-0043](../architecture/decisions/0043-reasoning-budgets.md) [ADR-0047](../architecture/decisions/0047-agent-diagnostics.md) Retain detailed development interactions and essential production diagnostics for operator review. Use basic structured logs to diagnose pacing and tune provisional limits. Measure staff contention and maintenance backlog. Test the provisional 8 KiB assessment limit, retrieval and summary quality. [ADR-0053](../architecture/decisions/0053-campaign-controls.md) Tune Normal and Fast rates, test single-hour interruptions and reconsider player access to Maximum. Review initiative, redundant reasoning, missed developments, reporting quality, traffic delays, loss/interception frequency, fatigue and supply constraints, combat frequency, victory margin, alert frequency, merging important and urgent levels, intrusive draft warnings, inference cost and player pacing. Review scripts, tool usage and agent reports of missing capabilities and defects under [ADR-0008](../architecture/decisions/0008-agent-tools.md). |
 
 ## 11. Explicitly deferred features
@@ -218,7 +219,7 @@ These are outside the initial scope or only candidates for later consideration, 
 
 ## 12. Recommended next sequence
 
-1. Complete F4 on scope, showcase, delivery milestones and contingencies.
+1. Prepare DEV-01–04 task briefs against the [submission priorities](../planning/hackathon-delivery.md).
 2. Conduct supervised INV-08 before PRE-01. Begin independent foundations under the [implementation plan](../planning/implementation-plan.md) when authorized.
 3. Complete PRE-01–03 before finalizing foundational mechanical models or the simulation specification. Apply PRE-04 and revise estimates and dependencies.
 4. Specify mechanical and agent contracts incrementally. Follow the [investigation plan](../planning/feasibility-investigations.md) and verify distributed integration early.

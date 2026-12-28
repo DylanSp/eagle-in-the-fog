@@ -1,8 +1,8 @@
 # Implementation plan
 
-28 December 2026 · F3b.1, F3b.3 · PRE-01–05, MVP-01–04
+28 December 2026 · F3b.1, F3b.3, F4 · PRE-01–06, MVP-01–04
 
-All tasks and slices are planned. F4 will set scope, time estimates, delivery milestones and contingencies. Reassess mechanical scope after the rules review. This plan does not start implementation.
+All tasks and slices are planned. Use the [Hack-mas delivery plan](hackathon-delivery.md) for scope, acceptance and provisional checkpoints. Reassess estimates after INV-08 and the rules review. This plan does not start implementation.
 
 ## Work alongside the rules review
 
@@ -42,4 +42,9 @@ These are integration targets. Work can overlap once dependencies are satisfied.
 | VS-05 · Combat | Integrate contact, deployment, reinforcement, sector combat, disengagement and direct tactical control. | Tactical judgment, authority changes and simultaneous campaign activity. |
 | VS-06 · Complete campaign | Evaluate victory, integrate the selected historical showcase, balance and rehearse the demonstration. | Whole-campaign experience and demonstration reliability. |
 
-F4 and PRE-06 govern showcase selection and the submission floor. The full sequence is not a hackathon delivery commitment.
+## Hackathon integration priorities
+
+1. Verify the connector, complete the rules review and integrate independent foundations. Select the PRE-06 showcase during review.
+2. Establish the VS-01 staff workflow and VS-02 deployed campaign, then exercise the VS-03 command loop.
+3. Prioritize consumption, resupply and shortage effects from VS-04 and mechanical combat resolution from VS-05 before optional refinements. Target basic fatigue as time allows. Preserve dependencies identified under PRE-04.
+4. Rehearse and record a real command decision as soon as the submission criteria are met. Full tactical controls and VS-06 campaign completion can follow. Track missing capabilities against the [delivery checklist](hackathon-delivery.md).
