@@ -1,6 +1,6 @@
 # ADR-0032 — Deterministic tests and playable fixtures
 
-Accepted 27 December 2026 · D7b · ARCH-01–05, ARCH-07, ARCH-10, MVP-02
+Accepted 27 December 2026 · Amended 28 December 2026 · D7b · ARCH-01–05, ARCH-07, ARCH-10, MVP-02
 
 ## Fixtures and controls
 
@@ -16,7 +16,7 @@ Allow tests to bypass playback pacing, advance a specified number of hours or un
 | In-memory engine | Simultaneous movement, contact, traffic, courier journeys and replay determinism |
 | [Local containers](0031-local-development.md) | Protocol, private knowledge, authorization, persistence and recovery |
 | Deployed Sprites | Grants, credential isolation, lifecycle and analytical containment |
-| Real-model playtests | Behaviour, usefulness, cost and adversarial correspondence |
+| Real-model playtests | Behaviour, usefulness, cost and adversarial correspondence under [ADR-0046](0046-agent-evaluation.md) |
 
 Scripted mechanical participants submit actions through the ordinary gameplay API. Simulated model providers exercise real harnesses with predetermined replies, tool calls, malformed outputs and failures. Keep inference out of [paired-world comparisons](0015-security-verification.md).
 

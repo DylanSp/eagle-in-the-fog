@@ -1,6 +1,6 @@
 # ADR-0008 — Built-in tools, staff scripting and playtest feedback
 
-Accepted 26 December 2026 · Amended 27 December 2026 · B6 · AG-05, STAFF-01, ARCH-05, MVP-02, MVP-04
+Accepted 26 December 2026 · Amended 28 December 2026 · B6 · AG-05, STAFF-01, ARCH-05, MVP-02, MVP-04
 
 ## Decision
 
@@ -16,10 +16,10 @@ Enforce isolation and execution bounds outside the untrusted workspace. Supply o
 
 ## Playtesting
 
-Give commanders and staff tools to report missing capabilities and defects in supplied tools. Feedback must not block decisions, affect simulation time or expose developer diagnostics to participants.
+Give commanders and staff the shared `submit_feedback` tool under [ADR-0047](0047-agent-diagnostics.md) to report missing capabilities and tool defects. Feedback must not block decisions, affect simulation time or expose developer diagnostics to participants.
 
 Review generated scripts and reports alongside repeated tool calls, failures, invalid actions and costly reasoning sequences. Use recurring problems to improve the built-in tools or their instructions. Keep review data separate from participant knowledge. Never distribute private scripts between commanders.
 
 ## Still open
 
-PRE-01 informs the mechanical tool inventory. Define the tool interfaces, feedback format and instrumentation during specification. [ADR-0014](0014-staff-script-isolation.md) sets the workspace boundary and runtime preference. [ADR-0029](0029-analytical-tools.md) and [ADR-0030](0030-analytical-recovery.md) define tools and provisional limits. Runtime packaging and deployed verification remain open.
+PRE-01 informs the mechanical tool inventory. Specify detailed tool interfaces and feedback categories. [ADR-0014](0014-staff-script-isolation.md) sets the workspace boundary and runtime preference. [ADR-0029](0029-analytical-tools.md) and [ADR-0030](0030-analytical-recovery.md) define tools and provisional limits. Runtime packaging and deployed verification remain open.
