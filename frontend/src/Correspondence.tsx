@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { hourLabel, type Dispatch } from "./fixtures";
+import { dateLabel, hourLabel, type Dispatch } from "./fixtures";
 import styles from "./App.module.css";
 
 type Props = {
@@ -24,7 +24,7 @@ export function Correspondence({ records, selected, onSelect, onUpdate, onCompos
       (view === "Drafts" && item.status === "Draft") ||
       (view === "Outgoing" && !["Received", "Draft"].includes(item.status))) &&
     (!correspondent || item.correspondent === correspondent) &&
-    (!date || date === "1809-05-09") &&
+    (!date || date === item.date) &&
     (!status || item.status === status) &&
     `${item.correspondent} ${item.text}`.toLowerCase().includes(search.trim().toLowerCase()));
 
@@ -48,7 +48,7 @@ export function Correspondence({ records, selected, onSelect, onUpdate, onCompos
     <ul className={styles.recordList}>
       {matches.map((item) => <li key={item.id}>
         <button aria-pressed={item.id === selected} onClick={() => onSelect(item.id)}>
-          {item.correspondent || "New correspondent"} · {hourLabel(item.hour)} · {item.status}
+          {item.correspondent || "New correspondent"} · {dateLabel(item.date)} · {hourLabel(item.hour)} · {item.status}
         </button>
       </li>)}
       {!matches.length && <li>No matching correspondence.</li>}
@@ -86,7 +86,7 @@ function DispatchReview({ record, onUpdate, onSelect }: {
       <p className={styles.literal}>{record.text}</p>
       <p>Priority · {record.priority}</p>
     </>}
-    <p>{record.status === "Received" ? "Received" : "Intended hour"} · 9 May 1809 · {hourLabel(record.hour)}</p>
+    <p>{record.status === "Received" ? "Received" : "Intended hour"} · {dateLabel(record.date)} · {hourLabel(record.hour)}</p>
     {record.status !== "Received" && <p>{record.revisable ? "Revisable or withdrawable before fixture dispatch." : "Irrevocable."}</p>}
     {record.estimate && <p>Estimate · {record.estimate}</p>}
     {record.warning && <p className={styles.warning}>Warning · {record.warning}</p>}

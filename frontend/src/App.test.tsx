@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, expect, it, vi } from "vitest";
 import { App } from "./App";
@@ -50,6 +50,7 @@ it("locates places with the keyboard, preserves the D3 viewport and inspects bot
 
 it("keeps pending consultation, correspondence edits and map selection during the urgent decision", async () => {
   const user = setup();
+  await user.click(button("Estimate · Chief of staff"));
   await user.click(button("Attach to staff message"));
   expect(button("Remove Chief of staff")).toBeDefined();
   await user.type(textBox("Message to staff"), "Compare the reports");
@@ -133,7 +134,7 @@ it("filters correspondence and requires explicit renewed approval and warning ov
   await user.click(button("Drafts"));
   await user.selectOptions(screen.getByRole("combobox", { name: "Correspondent" }), "Lt. Moreau");
   await user.type(textBox("Search correspondence"), "east bank");
-  expect(button("Lt. Moreau · 09:00 · Draft")).toBeDefined();
+  expect(button("Lt. Moreau · 9 May 1809 · 09:00 · Draft")).toBeDefined();
   expect(button("Approve exact dispatch").disabled).toBe(true);
   await user.click(screen.getByRole("checkbox", { name: "Explicitly override this warning" }));
   await user.click(button("Approve exact dispatch"));
@@ -143,7 +144,7 @@ it("filters correspondence and requires explicit renewed approval and warning ov
   await user.click(screen.getByRole("checkbox", { name: "Explicitly override this warning" }));
   await user.click(button("Approve exact dispatch"));
   await user.click(button("Outgoing"));
-  expect(button("Lt. Moreau · 09:00 · Approved · revisable")).toBeDefined();
+  expect(button("Lt. Moreau · 9 May 1809 · 09:00 · Approved · revisable")).toBeDefined();
 });
 
 it("requires explicit resumption after technical suspension and stops at completion", async () => {
@@ -162,4 +163,18 @@ it("requires explicit resumption after technical suspension and stops at complet
   await advance(user);
   expect(screen.getByText("Completed")).toBeDefined();
   expect(button("Advance one hour").disabled).toBe(true);
+});
+
+it("filters immutable received originals by their individual dates", async () => {
+  const user = setup();
+  await user.click(tab("Correspondence"));
+  await user.click(button("Received"));
+  const filter = screen.getByLabelText("Date");
+  expect(button("Lt. Moreau · 8 May 1809 · 18:00 · Received")).toBeDefined();
+  expect(button("Lt. Moreau · 9 May 1809 · 07:00 · Received")).toBeDefined();
+  fireEvent.change(filter, { target: { value: "1809-05-08" } });
+  expect(screen.queryByRole("button", { name: "Lt. Moreau · 9 May 1809 · 07:00 · Received" })).toBeNull();
+  await user.click(button("Lt. Moreau · 8 May 1809 · 18:00 · Received"));
+  expect(screen.getByText("Arrived at the Valmont watch post before dusk.")).toBeDefined();
+  expect(screen.getByText("Received · 8 May 1809 · 18:00")).toBeDefined();
 });

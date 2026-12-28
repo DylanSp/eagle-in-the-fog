@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Correspondence } from "./Correspondence";
 import { OperationalMap } from "./OperationalMap";
 import {
-  dispatches, duties, fixtureClock, hourLabel, illustrations, intelligence, openingHistory, places,
+  campaignDate, dateLabel, dispatches, duties, fixtureClock, hourLabel, illustrations, intelligence, openingHistory, places,
   reply, staffDraft, type Dispatch, type Message, type Reference,
 } from "./fixtures";
 import styles from "./App.module.css";
@@ -36,7 +36,7 @@ export function App() {
   const [blocked, setBlocked] = useState(false);
   const [noticesOpen, setNoticesOpen] = useState(false);
   const [noticeRecorded, setNoticeRecorded] = useState(false);
-  const [selection, setSelection] = useState<Reference | null>({ kind: "evidence", id: "assessment" });
+  const [selection, setSelection] = useState<Reference | null>(null);
   const [dismissed, setDismissed] = useState<string[]>([]);
   const [column, setColumn] = useState(false);
   const [conversation, setConversation] = useState<Conversation | null>({ id: 1, messages: [] });
@@ -68,7 +68,7 @@ export function App() {
     if (phase !== "Processing") return;
     const nextHour = hour + 1;
     setHour(nextHour);
-    setRecords((current) => current.map((item) => item.hour <= nextHour && item.status.startsWith("Approved")
+    setRecords((current) => current.map((item) => item.date === campaignDate && item.hour <= nextHour && item.status.startsWith("Approved")
       ? { ...item, status: "Dispatched" } : item));
     if (nextHour === fixtureClock.interruption) {
       setUrgent(true);
@@ -159,7 +159,7 @@ export function App() {
   function compose() {
     const id = `direct-${nextID.current++}`;
     setRecords((current) => [...current, {
-      id, correspondent: "", text: "", hour: hour + 1, priority: "Routine", status: "Draft", revisable: true,
+      id, date: campaignDate, correspondent: "", text: "", hour: hour + 1, priority: "Routine", status: "Draft", revisable: true,
     }]);
     setSelectedDispatch(id);
   }
@@ -168,7 +168,7 @@ export function App() {
     <header className={styles.masthead}>
       <div><h1>Eagle in the Fog</h1><span>Fictional GHQ workspace</span></div>
       <div className={styles.clock} aria-label="Campaign controls">
-        <div><strong>9 May 1809 · {hourLabel(hour)}</strong><span role="status">{phase === "Processing" ? "Processing · awaiting the hourly barrier" : phase}</span></div>
+        <div><strong>{dateLabel(campaignDate)} · {hourLabel(hour)}</strong><span role="status">{phase === "Processing" ? "Processing · awaiting the hourly barrier" : phase}</span></div>
         <div className={styles.actions}>
           <label>Speed <select value={speed} onChange={(event) => setSpeed(event.target.value)}>
             <option>Normal</option><option>Fast</option>

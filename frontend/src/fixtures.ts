@@ -49,9 +49,12 @@ export type Message = {
 };
 
 export type DispatchStatus = "Received" | "Draft" | "Approved · revisable" | "Approved · irrevocable" | "Dispatched" | "Acceptance uncertain" | "Withdrawn";
+export const campaignDate = "1809-05-09";
+
 export type Dispatch = {
   id: string;
   correspondent: string;
+  date: string;
   text: string;
   hour: number;
   status: DispatchStatus;
@@ -63,15 +66,16 @@ export type Dispatch = {
 };
 
 export const dispatches: Dispatch[] = [
-  { id: "received", correspondent: "Lt. Moreau", text: intelligence[0].text, hour: 7, status: "Received", priority: "Routine", revisable: false },
-  { id: "receipt", correspondent: "Valmont watch", text: "The watch confirms receipt of the road survey order at 08:00.", hour: 8, status: "Received", priority: "Routine", revisable: false },
-  { id: "sent", correspondent: "Valmont watch", text: "Survey the western road.", hour: 6, status: "Dispatched", priority: "Routine", revisable: false, evidence: "receipt" },
-  { id: "uncertain", correspondent: "Courier Petit", text: "Confirm the condition of the bridge.", hour: 8, status: "Acceptance uncertain", priority: "Routine", revisable: false },
-  { id: "sealed", correspondent: "Valmont watch", text: "Hold one courier at headquarters.", hour: 9, status: "Approved · irrevocable", priority: "Routine", revisable: false },
+  { id: "received", date: campaignDate, correspondent: "Lt. Moreau", text: intelligence[0].text, hour: 7, status: "Received", priority: "Routine", revisable: false },
+  { id: "yesterday", date: "1809-05-08", correspondent: "Lt. Moreau", text: "Arrived at the Valmont watch post before dusk.", hour: 18, status: "Received", priority: "Routine", revisable: false },
+  { id: "receipt", date: campaignDate, correspondent: "Valmont watch", text: "The watch confirms receipt of the road survey order at 08:00.", hour: 8, status: "Received", priority: "Routine", revisable: false },
+  { id: "sent", date: campaignDate, correspondent: "Valmont watch", text: "Survey the western road.", hour: 6, status: "Dispatched", priority: "Routine", revisable: false, evidence: "receipt" },
+  { id: "uncertain", date: campaignDate, correspondent: "Courier Petit", text: "Confirm the condition of the bridge.", hour: 8, status: "Acceptance uncertain", priority: "Routine", revisable: false },
+  { id: "sealed", date: campaignDate, correspondent: "Valmont watch", text: "Hold one courier at headquarters.", hour: 9, status: "Approved · irrevocable", priority: "Routine", revisable: false },
 ];
 
 export const staffDraft: Dispatch = {
-  id: "staff-note", correspondent: "Lt. Moreau", text: "Confirm the east bank sighting from your present position.",
+  id: "staff-note", date: campaignDate, correspondent: "Lt. Moreau", text: "Confirm the east bank sighting from your present position.",
   hour: 9, status: "Draft", priority: "Urgent", revisable: true,
   estimate: "About two hours, subject to visibility and road conditions.",
   warning: "The intended courier route crosses an unconfirmed approach.",
@@ -93,4 +97,10 @@ export const fixtureClock = {
 
 export function hourLabel(hour: number) {
   return `${String(hour).padStart(2, "0")}:00`;
+}
+
+export function dateLabel(date: string) {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  }).format(new Date(date));
 }

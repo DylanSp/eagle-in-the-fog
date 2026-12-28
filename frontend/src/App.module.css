@@ -74,6 +74,7 @@
   display: block;
   width: 100%;
   height: auto;
+  max-height: 52vh;
   background: #e9e5ce;
   touch-action: none;
 }
