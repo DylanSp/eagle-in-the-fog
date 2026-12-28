@@ -1,6 +1,6 @@
 # ADR-0011 — Participant identity and command authority
 
-Accepted 26 December 2026 · Amended 27 December 2026 · C2 · ARCH-04–05, ARCH-09, AG-04, COM-05, BAT-06, BAT-11, STAFF-02
+Accepted 26 December 2026 · Amended 28 December 2026 · C2 · ARCH-04–05, ARCH-09, AG-04, COM-05, BAT-06, BAT-11, STAFF-02
 
 ## Identity and access
 
@@ -28,4 +28,4 @@ Staff may recommend HQ movements and tactical decisions. GHQ associates the pros
 
 Separating identity from authority avoids credential changes at handover. Shared visibility simplifies reporting without a human umpire. Structured proposals reduce player input while preserving player control.
 
-[ADR-0021](0021-submission-ordering.md) governs release ordering. [ADR-0027](0027-service-access.md) governs credentials and transport. F covers proposal presentation. PRE-01 informs participation, succession, round ordering and exact tactical disclosures (BAT-05–06, BAT-08, BAT-11).
+[ADR-0021](0021-submission-ordering.md) governs release ordering. [ADR-0027](0027-service-access.md) governs credentials and transport. [ADR-0051](0051-command-workspace.md) covers linked proposals and [ADR-0053](0053-campaign-controls.md) defines shared controls for direct and proposed actions. PRE-01 informs participation, succession, round ordering and exact tactical disclosures (BAT-05–06, BAT-08, BAT-11).

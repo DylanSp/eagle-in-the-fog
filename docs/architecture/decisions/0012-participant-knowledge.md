@@ -1,6 +1,6 @@
 # ADR-0012 — Observations, intelligence and participant knowledge
 
-Accepted 26 December 2026 · Amended 27 December 2026 · C3 · ARCH-05, REC-07, REC-09–10, AG-03, AG-05, BAT-11
+Accepted 26 December 2026 · Amended 28 December 2026 · C3 · ARCH-05, REC-07, REC-09–10, AG-03, AG-05, BAT-11
 
 ## Current state and delivered information
 
@@ -26,4 +26,4 @@ Each side shares a complete and accurate initial list of enemy corps. This gives
 
 ## Still open
 
-Review sensing, disclosure fields and contact continuity under PRE-01 and REC-01–09. Define organizational intelligence and order-of-battle reports under REC-09–10 and AG-03. Detailed schemas and harness automation (AG-03–05), tactical fields (BAT-11) and map provenance and presentation (UX-03) remain open.
+Review sensing, disclosure fields and contact continuity under PRE-01 and REC-01–09. Define organizational intelligence and order-of-battle reports under REC-09–10 and AG-03. [ADR-0052](0052-operational-map.md) covers map presentation and provenance. Detailed schemas, harness automation (AG-03–05) and tactical fields (BAT-11) remain open.

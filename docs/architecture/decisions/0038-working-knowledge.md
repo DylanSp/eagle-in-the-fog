@@ -1,6 +1,6 @@
 # ADR-0038 — Working knowledge and GHQ map records
 
-Accepted 27 December 2026 · E3b · AG-03–05, STAFF-01–02, STAFF-04, UX-03–04
+Accepted 27 December 2026 · Amended 28 December 2026 · E3b · AG-03–05, STAFF-01–02, STAFF-04, UX-03–04
 
 ## Private knowledge
 
@@ -20,4 +20,4 @@ Use points, lines or arrows, routes, areas and labels with flexible explanatory 
 
 Staff may revise or remove their representations while original evidence and mechanical data remain protected. Preserve ongoing intelligence across conversations. Clear conversation-specific illustrations by default when the conversation ends. Allow dismissal, replacement and expiry of temporary overlays. Apply revision checks to concurrent edits.
 
-This gives the UI renderable data without imposing a map database on every commander. Discussion F covers presentation and remaining overlay behavior. Detailed schemas and attribution remain open.
+This gives the UI renderable data without imposing a map database on every commander. [ADR-0052](0052-operational-map.md) defines presentation, persistent markers and bounded simulated expiry outside conversations. Detailed schemas and attribution remain open.

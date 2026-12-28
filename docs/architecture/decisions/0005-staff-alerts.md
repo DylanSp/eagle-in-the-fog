@@ -1,6 +1,6 @@
 # ADR-0005 — Staff alerts and conversation lifecycle
 
-Accepted 26 December 2026 · Amended 27 December 2026 · B3 · STAFF-03, UX-05, ARCH-03
+Accepted 26 December 2026 · Amended 28 December 2026 · B3 · STAFF-03, UX-05, ARCH-03
 
 ## Decision
 
@@ -14,4 +14,4 @@ On explicit termination, cancel outstanding conversational work where practical.
 
 ## Rationale and follow-up
 
-Separate alerts preserve the player's train of thought. Read-only history prevents stale context from silently becoming current. Test interruption frequency and whether important and urgent should merge (MVP-04). Alert fields and grouping remain open.
+Separate alerts preserve the player's train of thought. Read-only history prevents stale context from silently becoming current. Test interruption frequency and whether important and urgent should merge (MVP-04). [ADR-0053](0053-campaign-controls.md) groups related notices in an attention list and shows urgent banners without switching workspaces. Detailed alert fields remain open.

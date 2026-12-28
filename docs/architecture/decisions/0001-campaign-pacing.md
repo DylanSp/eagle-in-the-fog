@@ -1,6 +1,6 @@
 # ADR-0001 — Campaign pacing and demonstration
 
-Accepted 25 December 2026 · ARCH-02, MVP-03
+Accepted 25 December 2026 · Amended 28 December 2026 · ARCH-02, MVP-03
 
 ## Decision
 
@@ -12,4 +12,4 @@ Expose abstract playback speeds. Each sets a maximum rate of advancement. Requir
 
 A guaranteed rate would put pressure on the adjudicator to advance before decisions are ready. Abstract speeds let players accelerate quiet periods without implying a fixed wall-clock deadline. The demonstration can show the value of staff advice without playing an entire campaign.
 
-Validate session length through playtesting (MVP-04). Exact speed settings, scenario and demonstration length remain open.
+Validate session length through playtesting (MVP-04). [ADR-0053](0053-campaign-controls.md) adds single-hour advance, Normal and Fast playback, and Maximum initially for testing only. Exact rates, scenario and demonstration length remain open.

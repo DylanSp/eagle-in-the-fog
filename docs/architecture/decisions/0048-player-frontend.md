@@ -1,6 +1,6 @@
 # ADR-0048 — Browser application and operational map
 
-Accepted 28 December 2026 · F1a.1–3 · ARCH-09, UX-01, UX-03–04
+Accepted 28 December 2026 · Amended 28 December 2026 · F1a.1–3 · ARCH-09, UX-01, UX-03–04
 
 ## Application
 
@@ -18,4 +18,4 @@ Serve the application and [player API](0049-player-api.md) from one origin throu
 
 Render SVG layers for geography, roads and named locations, permitted mechanical information, persistent intelligence, temporary illustrations and interaction controls. Follow [ADR-0038](0038-working-knowledge.md) for data ownership. React renders the elements. Attach D3 Zoom to a stable SVG element and give it exclusive control of the viewport transform. Use the same zoom behavior for programmatic navigation. Intelligence updates should preserve the viewport.
 
-SVG supports selectable symbols and explanatory overlays. Measure performance at showcase scale before moving dense static layers to Canvas or a pre-rendered background. Use scenario-relative coordinates. PRE-01 and GEO-01–03 govern mechanical geometry. F2 covers visual conventions and interaction.
+SVG supports selectable symbols and explanatory overlays. Measure performance at showcase scale before moving dense static layers to Canvas or a pre-rendered background. Use scenario-relative coordinates. PRE-01 and GEO-01–03 govern mechanical geometry. [ADR-0051](0051-command-workspace.md) and [ADR-0052](0052-operational-map.md) define workspace and map interactions. Defer detailed visual design to prototyping.
