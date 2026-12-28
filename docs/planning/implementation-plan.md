@@ -2,11 +2,11 @@
 
 28 December 2026 · F3b.1, F3b.3, F4 · PRE-01–06, MVP-01–04
 
-All tasks and slices are planned. Use the [Hack-mas delivery plan](hackathon-delivery.md) for scope, acceptance and provisional checkpoints. Reassess estimates after INV-08 and the rules review. This plan does not start implementation.
+DEV-01–04 have merged. The remaining tasks and slices are planned. Use the [Hack-mas delivery plan](hackathon-delivery.md) for scope, acceptance and provisional checkpoints. Reassess estimates after INV-08 and the rules review. This plan does not start implementation.
 
 ## Work alongside the rules review
 
-Use the [DEV-01–04 task briefs and shared contracts](tasks/README.md) for assignment. After Discussion F, prioritize DEV-01–04 alongside supervised [INV-08 and PRE-01](feasibility-investigations.md). Integrate DEV-01 first. Then run DEV-02, DEV-03 and DEV-04 in parallel with explicit file ownership. Review the foundations before delegating DEV-05–07 under the [development strategy](development-strategy.md).
+Use the [DEV-01–07 task briefs and shared contracts](tasks/README.md) for assignment. After Discussion F, prioritize DEV-01–04 alongside supervised [INV-08 and PRE-01](feasibility-investigations.md). Integrate DEV-01 first. Then run DEV-02, DEV-03 and DEV-04 in parallel with explicit file ownership. Review each prerequisite before assigning its second-wave task under the [development strategy](development-strategy.md). DEV-05–07 can run concurrently in separate worktrees alongside supervised INV-08 and PRE-01. Neither investigation gates these briefs.
 
 | ID | Depends on | Deliverable and initial verification | Decisions |
 |---|---|---|---|
@@ -14,9 +14,9 @@ Use the [DEV-01–04 task briefs and shared contracts](tasks/README.md) for assi
 | [DEV-02](tasks/DEV-02.md) | DEV-01 | PostgreSQL and SQLite connections, migrations, transactions and isolated test databases. Verify rollback and isolation. | ADR-0023–24, INV-07 |
 | [DEV-03](tasks/DEV-03.md) | DEV-01 | React, strict TypeScript, Vite, CSS Modules, development proxy and GHQ embedding. Verify component tests and production asset serving. | ADR-0048–49 |
 | [DEV-04](tasks/DEV-04.md) | DEV-01 | Configuration, structured logs, versions, HTTP and error conventions. Verify separation of diagnostics and player data. | ADR-0015–16, 0047 |
-| DEV-05 | DEV-03 | Campaign controls, SVG viewport, staff and correspondence panels using fictional fixtures. Check state preservation across activities. | ADR-0048, 0051–53 |
-| DEV-06 | DEV-01, DEV-04 | Simulated inference provider, bounded task execution, prompt loading and tool registration. Test permission checks and failure paths. | ADR-0034, 0037, 0042–43 |
-| DEV-07 | DEV-02 | GHQ transcript, draft, assignment and approval persistence. Verify revision conflicts, recovery and authorization records. | ADR-0006–07, 0024, 0039, 0050 |
+| [DEV-05](tasks/DEV-05.md) | DEV-03 | Campaign controls, SVG viewport, staff and correspondence panels using fictional fixtures. Check state preservation across activities. | ADR-0048, 0051–53 |
+| [DEV-06](tasks/DEV-06.md) | DEV-01, DEV-04 | Simulated inference provider, bounded task execution, prompt loading and tool registration. Test permission checks and failure paths. | ADR-0034, 0037, 0042–43 |
+| [DEV-07](tasks/DEV-07.md) | DEV-02 | GHQ transcript, draft, assignment and approval persistence. Verify revision conflicts, recovery and authorization records. | ADR-0006–07, 0024, 0039, 0050 |
 
 Starting conventions are Go `cmd/` and `internal/`, a separate `frontend/`, Makefile, npm, pgx and pure-Go modernc.org/sqlite. Verify driver suitability and versions when preparing briefs. Pin selected dependencies. See the development strategy for test tooling.
 

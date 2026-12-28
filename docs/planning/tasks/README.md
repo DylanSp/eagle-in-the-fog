@@ -19,8 +19,22 @@ Read this page with the assigned brief, [AGENTS.md](../../../AGENTS.md), the [st
 - DEV-01 gives each command a `run` stub returning an error (nil for successful smoke execution), with arguments and stdout/stderr injectable, plus the GHQ handler parameter. Freeze exact signatures at handoff. DEV-04 may edit all five main.go and run.go files. Storage opens explicitly in tests only. No cross-branch imports of unmerged packages.
 - Combined checks use clean, build, test and race in order, plus DEV-02's explicit PostgreSQL suite against an approved isolated local target and DEV-03's packaged GHQ test. Run npm ci in frontend before building once DEV-03 lands. Record blocked checks separately. Never count skipped integration checks as evidence.
 
+## Second-wave assignment and contracts
+
+DEV-01–04 are merged on main. The second-wave review starts from `5f6d475`, which also includes the optional local PostgreSQL test service. Before assignment, the primary confirms prerequisite review and regression results and records the actual integrated base SHA. Assign each authorized task on its own branch and worktree. Use worktree-local generated output, temporary private database files and distinct ports if needed.
+
+| Brief | Reviewed prerequisites | Owned implementation paths |
+|---|---|---|
+| [DEV-05](DEV-05.md) | DEV-03 | Frontend source, frontend guide and npm manifests for the map dependency |
+| [DEV-06](DEV-06.md) | DEV-01, DEV-04 | `internal/participant/agent/`, including test prompts |
+| [DEV-07](DEV-07.md) | DEV-02 | `internal/ghq/records/`, GHQ migration 002 and its registration |
+
+No imports or schema dependencies between these tasks. DEV-05 uses local presentation fixtures. DEV-06 returns checked results to a trusted Go caller. DEV-07 persists GHQ administrative records through transactional Go methods. DEV-07 owns the approval record. The later integration owns authentication, timing and release. The primary owns command and API wiring, shared packages outside the assigned paths, authoritative documentation and eventual projection from GHQ records into dedicated Go player contracts. Agree on the caller wiring and player projection before VS-01 integration. Do not generate TypeScript from repository or simulator structs.
+
+Before merging each branch, review its acceptance evidence and run the applicable scoped checks plus the combined deterministic build, tests and race checks on the proposed tree. Repeat for the combined wave. Include npm typechecking, the packaged asset regression and the private SQLite migration and recovery tests. Use the existing PostgreSQL suite only against a designated isolated test target when verifying that foundation. Keep unavailable checks separate from passing checks. The standalone task suites require neither PostgreSQL nor completion of supervised INV-08 or PRE-01.
+
 ## Limits and handoff for every brief
 
-No implementation is authorized by these briefs alone. Follow the [investigation plan](../feasibility-investigations.md). No provisioning, deployment, paid or live inference, generated script execution or supervised investigations. Keep any inference simulated. INV-07 compatibility remains open. Report gaps and continue independent checks. No campaign Compose stack here. INV-08 is separate and supervised. PRE-01–03 gate foundational models. Exclude world state, scenarios, actions, observations, resolution, timing, prompts and tool inventories. Keep fixtures disposable and controls test-only.
+No implementation is authorized by these briefs alone. Follow the [investigation plan](../feasibility-investigations.md). No provisioning, deployment, paid or live inference, generated script execution or supervised investigations. Keep any inference simulated. INV-07 compatibility remains open. Report gaps and continue independent checks. No campaign Compose stack here. INV-08 is separate and supervised. PRE-01–03 gate foundational models. Exclude world state, scenarios, actions, observations, resolution, timing, final prompts and mechanical tool inventories. Keep fixtures disposable and controls test-only.
 
 Commit small tested changes on the assigned branch. Return branch, base and commit SHAs, changed paths, contract or dependency changes, exact commands and results, skipped checks with reasons, assumptions, remaining risks and requested coordinator actions. Remove only resources created for the run. Include no credentials. The primary updates authoritative documentation and records unresolved exceptions.
