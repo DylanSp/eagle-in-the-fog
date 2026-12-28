@@ -1,6 +1,6 @@
 # ADR-0035 — Initial model assignments and deferred classification
 
-Accepted 27 December 2026 · E2a–b · ARCH-08, AG-01, MVP-04
+Accepted 27 December 2026 · Amended 28 December 2026 · E2a–b · ARCH-08, AG-01, MVP-04
 
 Target OpenAI's Responses API through the [direct Fly connector](0033-direct-inference.md), subject to gateway verification. The trusted Go harness selects a fixed model by task. No runtime model configuration, model-requested escalation or automatic substitution.
 
@@ -18,4 +18,4 @@ Keep [hourly triggers](0034-inference-cycles.md) unchanged. Use deterministic co
 
 If Luna struggles to decide reliably or quickly whether to continue or reconsider, compare Jev's typed choices and probabilities on the same permitted inputs. Measure missed developments, unnecessary reasoning and end-to-end latency. Jev could filter ambiguous cases only. Preserve unconditional reasoning and escalate uncertainty or classification failure.
 
-Target $20 in inference per seven-day campaign, excluding infrastructure. E2c covers connector verification. E5 covers reasoning limits and expenditure safeguards.
+Target $20 in inference per seven-day campaign, excluding infrastructure. INV-08 covers connector verification. See [ADR-0043](0043-reasoning-budgets.md) for reasoning limits and [ADR-0045](0045-inference-expenditure.md) for spending safeguards.

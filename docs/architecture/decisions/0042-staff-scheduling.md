@@ -1,6 +1,6 @@
 # ADR-0042 — Event-driven staff scheduling
 
-Accepted 27 December 2026 · E4a–c · ARCH-02–04, ARCH-10, STAFF-01–04, UX-05
+Accepted 27 December 2026 · Amended 28 December 2026 · E4a–c · ARCH-02–04, ARCH-10, STAFF-01–04, UX-05
 
 ## Hourly responsibilities
 
@@ -25,4 +25,4 @@ Start independent Go goroutines on demand with [separate response chains](0040-r
 
 Reject stale writes under [ADR-0024](0024-participant-storage.md). Return the current record to a still-active cycle for reconsideration or abandonment within its existing budget. A conflict alone never starts another cycle.
 
-These limits prevent overlapping replies and administrative backlogs while keeping urgent processing independent of long investigations. E5 covers resource and recovery budgets. Revisit overall concurrency limits if measurements show contention.
+These limits prevent overlapping replies and administrative backlogs while keeping urgent processing independent of long investigations. [ADR-0043](0043-reasoning-budgets.md) covers budgets and recovery. Revisit overall concurrency limits if measurements show contention.

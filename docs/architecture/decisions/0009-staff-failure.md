@@ -1,6 +1,6 @@
 # ADR-0009 — Chief-of-staff failure and recovery
 
-Accepted 26 December 2026 · Amended 27 December 2026 · ARCH-03, ARCH-04, ARCH-07, ARCH-10, STAFF-02, STAFF-03
+Accepted 26 December 2026 · Amended 28 December 2026 · ARCH-03, ARCH-04, ARCH-07, ARCH-10, STAFF-02, STAFF-03
 
 ## Decision
 
@@ -24,6 +24,6 @@ If drafting failed before a message existed, show the missed responsibility and 
 
 After a broad outage, restore staff knowledge and responsibilities, reconcile interrupted work and complete pending mandatory processing before resumption. Respect current authority ([ADR-0007](0007-ghq-delegation.md)) and existing irrevocable dispatches. Never retroactively dispatch missed orders or duplicate accepted actions.
 
-## Still open
+## Recovery limits
 
-Define retry budgets, the urgency assessment deadline, thresholds for persistent failure. Reconcile uncertain submissions under [ADR-0021](0021-submission-ordering.md). Technical notices must reveal only the player's own staff and permitted GHQ information.
+Apply [ADR-0043](0043-reasoning-budgets.md) routine limits to urgency assessment and [ADR-0044](0044-participant-monitoring.md) to persistent failures. Reconcile uncertain submissions under [ADR-0021](0021-submission-ordering.md). Technical notices must reveal only the player's own staff and permitted GHQ information.

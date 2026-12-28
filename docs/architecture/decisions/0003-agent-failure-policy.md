@@ -1,6 +1,6 @@
 # ADR-0003 — Agent failure and recovery
 
-Accepted 25 December 2026 · ARCH-10.1–10.4
+Accepted 25 December 2026 · Amended 28 December 2026 · ARCH-10.1–10.4
 
 ## Decision
 
@@ -24,6 +24,6 @@ Keep technical diagnostics separate from participant knowledge. Record the faile
 
 A missing initial deployment could cause defeat and pursuit. Continuing by default would be especially costly in that case. Widespread automatic continuation could leave entire armies unresponsive.
 
-## Still open
+## Follow-up
 
-Define timeout and retry criteria, correction and resource budgets, duplicate prevention (ARCH-07), and thresholds for systemic failure and persistent staff unavailability (ARCH-03). Specify decision-specific fallbacks, including tactical deployment, after the relevant rules review (PRE-01). Resolve genuine negotiation impasses separately (TRA-04–06).
+[ADR-0043](0043-reasoning-budgets.md) sets cycle limits and retries. [ADR-0044](0044-participant-monitoring.md) defines asynchronous systemic detection. [ADR-0021](0021-submission-ordering.md) governs duplicate prevention. Specify decision-specific fallbacks, including tactical deployment, after the relevant rules review (PRE-01). Resolve genuine negotiation impasses separately (TRA-04–06).

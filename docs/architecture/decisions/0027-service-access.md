@@ -1,6 +1,6 @@
 # ADR-0027 — Private transport and credentials
 
-Accepted 27 December 2026 · Amended 27 December 2026 · D5c · ARCH-02, ARCH-05–06, ARCH-09
+Accepted 27 December 2026 · Amended 28 December 2026 · D5c · ARCH-02, ARCH-05–06, ARCH-09
 
 ## Access
 
@@ -15,7 +15,7 @@ GHQ manages the [analytical Sprite](0014-staff-script-isolation.md) through the 
 
 Require encryption for external and database connections. Limit private PostgreSQL access to the adjudicator and its campaign credentials. Preserve authorized connector access by role. Keep Fly administration and provider secrets off gameplay interfaces.
 
-The launcher manages encrypted `flyctl` tunnels for adjudicator administration and heartbeat, GHQ player access and temporary backup access as needed. Keep management forwards private to the launcher. Publish only the authenticated GHQ player interface on operator-host loopback. Verify forwarding across the container boundary under INV-04. Keep launcher management credentials separate from authenticated player sessions. Expose no public gameplay or management endpoints.
+The launcher manages encrypted `flyctl` tunnels for adjudicator administration and heartbeat, GHQ player access, authenticated commander and GHQ status polling under [ADR-0044](0044-participant-monitoring.md), and temporary backup access as needed. Keep management forwards private to the launcher. Publish only the authenticated GHQ player interface on operator-host loopback. Verify forwarding across the container boundary under INV-04. Keep launcher management credentials separate from authenticated player sessions. Expose no public gameplay or management endpoints.
 
 ## Trade-off and rotation
 

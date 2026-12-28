@@ -1,6 +1,6 @@
 # ADR-0037 — Reasoning cycles and initial context
 
-Accepted 27 December 2026 · E3a, E3d · AG-01–03, AG-05, ARCH-03, ARCH-05, ARCH-08, MVP-04
+Accepted 27 December 2026 · Amended 28 December 2026 · E3a, E3d · AG-01–03, AG-05, ARCH-03, ARCH-05, ARCH-08, MVP-04
 
 ## Terminology
 
@@ -26,4 +26,4 @@ Give staff focused context for each task, including its relevant instructions an
 
 ## Follow-up
 
-Test the assessment limit and retrieval behavior under MVP-04. E5 covers context budgets and overflow handling, including large batches of new information. PRE-01 informs exact mechanical fields.
+Test the assessment limit and retrieval behavior under MVP-04. [ADR-0043](0043-reasoning-budgets.md) bounds output. Input overflow handling for large batches of new information remains open. PRE-01 informs exact mechanical fields.

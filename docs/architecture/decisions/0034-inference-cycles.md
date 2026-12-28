@@ -1,6 +1,6 @@
 # ADR-0034 — Commander reviews and staff inference
 
-Accepted 27 December 2026 · Amended 27 December 2026 · E1a–d · AG-01–02, ARCH-02–04, ARCH-08, ARCH-10, STAFF-01, STAFF-03, MVP-04
+Accepted 27 December 2026 · Amended 28 December 2026 · E1a–d · AG-01–02, ARCH-02–04, ARCH-08, ARCH-10, STAFF-01, STAFF-03, MVP-04
 
 ## Work classes
 
@@ -28,4 +28,4 @@ Require no periodic general reconsideration. Check deadlines deterministically a
 
 ## Still open
 
-PRE-01 and TIME-01 inform exact mechanical triggers and midnight ordering. E2 evaluates Jev, E4 covers staff scheduling and E5 sets reasoning and recovery budgets. Test missed developments, initiative, redundant reviews and pacing under MVP-04.
+PRE-01 and TIME-01 inform exact mechanical triggers and midnight ordering. [ADR-0035](0035-model-assignments.md) defers Jev. [ADR-0042](0042-staff-scheduling.md) covers scheduling and [ADR-0043](0043-reasoning-budgets.md) sets provisional budgets. Test missed developments, initiative, redundant reviews and pacing under MVP-04.
