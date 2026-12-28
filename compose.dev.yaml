@@ -1,0 +1,28 @@
+name: eagle-dev
+services:
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    entrypoint: ["/bin/sh", "/opt/eagle-postgres/start.sh"]
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/eagle/admin-password
+      POSTGRES_INITDB_ARGS: --auth-local=trust --auth-host=scram-sha-256
+    ports:
+      - "127.0.0.1:${EAGLE_DEV_POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./scripts/postgres:/opt/eagle-postgres:ro
+      - type: bind
+        source: ./.secrets/dev-postgres
+        target: /run/eagle-input
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "eagle_test", "-d", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
