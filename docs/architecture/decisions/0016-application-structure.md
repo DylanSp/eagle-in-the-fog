@@ -1,6 +1,6 @@
 # ADR-0016 — Application structure and backend stack
 
-Accepted 26 December 2026 · Amended 27 December 2026 · D1 · ARCH-01–03, ARCH-05–06, AG-05, MVP-02
+Accepted 26 December 2026 · Amended 28 December 2026 · D1 · ARCH-01–03, ARCH-05–06, AG-05, MVP-02
 
 ## Applications
 
@@ -27,4 +27,4 @@ Distribute the launcher through Docker Compose under [ADR-0026](0026-campaign-pr
 
 Separate binaries keep administrative and simulation code out of participant deployments. One toolchain reduces build work and lets estimates and adjudication use the same calculations. Explicit disclosure records keep new world fields private by default.
 
-D2–D4 cover state, randomness, protocols and persistence. PRE-01 still gates foundational mechanical models. [ADR-0026](0026-campaign-provisioning.md) and [ADR-0028](0028-campaign-lifecycle.md) cover provisioning and wakefulness. [ADR-0031](0031-local-development.md) selects Docker Compose for development. [ADR-0030](0030-analytical-recovery.md) covers analytical execution and recovery. Provider integrations and frontend technology remain for E and F.
+D2–D4 cover state, randomness, protocols and persistence. PRE-01 still gates foundational mechanical models. [ADR-0026](0026-campaign-provisioning.md) and [ADR-0028](0028-campaign-lifecycle.md) cover provisioning and wakefulness. [ADR-0031](0031-local-development.md) selects Docker Compose for development. [ADR-0030](0030-analytical-recovery.md) covers analytical execution and recovery. [ADR-0036](0036-openai-connector.md) covers inference integration. [ADR-0048](0048-player-frontend.md) adds the frontend build to GHQ packaging.

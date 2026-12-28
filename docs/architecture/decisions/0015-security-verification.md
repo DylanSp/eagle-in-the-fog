@@ -1,6 +1,6 @@
 # ADR-0015 — Infrastructure access and MVP security verification
 
-Accepted 26 December 2026 · Amended 27 December 2026 · C6–C7 · ARCH-01–03, ARCH-05–10, MVP-02
+Accepted 26 December 2026 · Amended 28 December 2026 · C6–C7 · ARCH-01–03, ARCH-05–10, MVP-02
 
 ## Access and external services
 
@@ -9,13 +9,13 @@ Deny unnecessary connectivity by default. Restrict connectors by Sprite and oper
 | Component | Permitted access |
 |---|---|
 | Local launcher | Operator provisioning and management facilities |
-| Adjudicator | Authoritative storage, required infrastructure and private participant wake services under [ADR-0020](0020-hourly-synchronization.md) |
+| Adjudicator | Authoritative storage, required infrastructure and the private GHQ cutoff operation and participant wake services under [ADR-0020](0020-hourly-synchronization.md) |
 | Commander harness | Restricted gameplay API and authorized inference services |
 | GHQ | Commander access, authenticated player interface and scoped remote control of its own analytical Sprite only |
 | Analytical Sprite | No outbound access, grants to other Sprites or connectors. GHQ supplies inputs and retrieves untrusted results under [ADR-0014](0014-staff-script-isolation.md) |
 | Player client | Authenticated GHQ gameplay interface only |
 
-Only the adjudicator may invoke participant wake services. They accept notifications only and expose no gameplay data, arbitrary task execution or administration.
+Only the adjudicator may request the [ADR-0050](0050-player-recovery.md) cutoff or invoke participant wake services. Wake services accept notifications only and expose no gameplay data, arbitrary task execution or administration.
 
 Build model context solely from information available to the invoking participant. Never supply hidden world state for gameplay reasoning. Sharing provider credentials is acceptable only where the application and provider isolate requests, conversation history, external storage and retrieval by participant. Never share provider conversation state across commands or allow external services to bypass simulated communication. Treat model and connector results as untrusted.
 

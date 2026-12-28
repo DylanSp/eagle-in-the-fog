@@ -1,6 +1,6 @@
 # ADR-0041 — Unified hourly batches and GHQ intervention
 
-Accepted 27 December 2026 · E4a · ARCH-02–05, ARCH-07, ARCH-09–10, STAFF-02–03, UX-02
+Accepted 27 December 2026 · Amended 28 December 2026 · E4a · ARCH-02–05, ARCH-07, ARCH-09–10, STAFF-02–03, UX-02
 
 ## Submission
 
@@ -10,7 +10,7 @@ GHQ keeps its authorized queue durably in private SQLite. Include eligible actio
 
 ## Two cutoffs
 
-1. Ordinary player input for 1100 closes when the 1100 window opens. While GHQ assesses the hour, new ordinary actions target 1200 even if processing is slow.
+1. Ordinary player input for 1100 closes at the durable [ADR-0050](0050-player-recovery.md) cutoff before the 1100 window opens. While GHQ assesses the hour, new ordinary actions target 1200 even if processing is slow.
 2. Before submission, a decision pause can grant 1100 intervention. Hold the batch until mandatory decisions are resolved and the player resumes. Final GHQ submission closes intervention and revision for 1100 even while other participants are still deciding. A later urgent alert can pause play but cannot reopen that batch.
 
 Complete [critical staff work](0042-staff-scheduling.md) before submitting. Manual pause preserves open opportunities without reopening closed ones. Continue to allow conversation, inspection, preparation and approval of later actions. Show aggregate processing and the next eligible hour without disclosing others' progress. Discussion F determines presentation.
@@ -21,4 +21,4 @@ Persist the exact batch before transmission. Freeze it during uncertain acceptan
 
 A definitive mechanical rejection accepts no part of the batch. Preserve unrelated authorized actions. Permit bounded correction of the rejected submission without reopening general input. Obtain necessary player decisions and fresh approval for changed player instructions. Never silently repair approved actions. Apply [ADR-0009](0009-staff-failure.md) to definitively failed autonomous dispatches. Changed batches require fresh request IDs.
 
-One submission protocol simplifies coordination. Distinct cutoffs protect reaction opportunities from inference latency. Specify ordering of input racing hourly notification and submission in the protocol, preserving these cutoffs.
+One submission protocol simplifies coordination. Distinct cutoffs protect reaction opportunities from inference latency. GHQ serializes player input against both cutoffs under ADR-0050.

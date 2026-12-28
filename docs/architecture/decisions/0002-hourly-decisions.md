@@ -1,6 +1,6 @@
 # ADR-0002 — Hourly decisions and player intervention
 
-Accepted 25 December 2026 · Amended 27 December 2026 · ARCH-02, ARCH-04
+Accepted 25 December 2026 · Amended 28 December 2026 · ARCH-02, ARCH-04
 
 ## Decision
 
@@ -8,9 +8,9 @@ At the start of each simulated hour, publish each participant's permitted observ
 
 The player's opportunity to act can close before the adjudicator finishes collecting other decisions.
 
-- **Ordinary play.** Close ordinary input at window opening. GHQ includes eligible queued actions in its final batch under [ADR-0041](0041-ghq-batches.md). Queue new ordinary actions for the following hour. Routine correspondence arrives normally. There is no hourly reaction interval or configurable pause on receipt.
+- **Ordinary play.** Close ordinary input immediately before window opening under [ADR-0050](0050-player-recovery.md). GHQ includes eligible queued actions in its final batch under [ADR-0041](0041-ghq-batches.md). Queue new ordinary actions for the following hour. Routine correspondence arrives normally. There is no hourly reaction interval or configurable pause on receipt.
 - **Decision pause.** Before GHQ submission, an urgent staff alert or mandatory human decision pauses play. The player may act immediately and revise or withdraw eligible uncommitted actions for that hour under [ADR-0021](0021-submission-ordering.md). Required decisions must be answered before resuming.
-- **Manual pause.** Stop advancement for deliberation. A manual pause preserves an open opportunity but cannot reopen a closed one. An urgent staff alert during a manual pause can still grant current-hour intervention before GHQ submission. Later alerts may pause play without reopening input.
+- **Manual pause.** Stop advancement for deliberation. Player disconnection beyond the grace period under [ADR-0050](0050-player-recovery.md) triggers the same pause semantics. A manual pause preserves an open opportunity but cannot reopen a closed one. An urgent staff alert during a manual pause can still grant current-hour intervention before GHQ submission. Later alerts may pause play without reopening input.
 
 ## Correspondence approval (amended 26 December 2026)
 

@@ -9,13 +9,13 @@ Amend [ADR-0011](0011-command-authority.md) and [ADR-0020](0020-hourly-synchroni
 | Caller | Permitted service | Credential |
 |---|---|---|
 | Commander or GHQ | Adjudicator gameplay API | Per-command campaign token |
-| Adjudicator | Participant notification only | Separate token per destination |
+| Adjudicator | Participant notifications and GHQ-only [input cutoff](0050-player-recovery.md) | Separate token per destination |
 
 GHQ manages the [analytical Sprite](0014-staff-script-isolation.md) through the scoped platform operations in [ADR-0030](0030-analytical-recovery.md). No analytical HTTP service, bearer token or verifier resides in the sandbox. Keep all control credentials outside it.
 
 Require encryption for external and database connections. Limit private PostgreSQL access to the adjudicator and its campaign credentials. Preserve authorized connector access by role. Keep Fly administration and provider secrets off gameplay interfaces.
 
-The launcher manages encrypted `flyctl` tunnels for adjudicator administration and heartbeat, GHQ player access, authenticated commander and GHQ status polling under [ADR-0044](0044-participant-monitoring.md), and temporary backup access as needed. Keep management forwards private to the launcher. Publish only the authenticated GHQ player interface on operator-host loopback. Verify forwarding across the container boundary under INV-04. Keep launcher management credentials separate from authenticated player sessions. Expose no public gameplay or management endpoints.
+The launcher manages encrypted `flyctl` tunnels for adjudicator administration and heartbeat, GHQ player access, authenticated commander and GHQ status polling under [ADR-0044](0044-participant-monitoring.md), and temporary backup access as needed. Keep management forwards private to the launcher. Publish only the authenticated GHQ player interface on operator-host loopback. Verify forwarding across the container boundary and [player login and sessions](0049-player-api.md) under INV-04. Keep launcher management credentials separate from authenticated player sessions. Expose no public gameplay or management endpoints.
 
 ## Trade-off and rotation
 

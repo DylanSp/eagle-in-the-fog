@@ -1,6 +1,10 @@
 # ADR-0020 — Participant invocation and hourly synchronization
 
-Accepted 27 December 2026 · Amended 27 December 2026 · D3a–D3b · ARCH-02–03, ARCH-05–06, ARCH-10, AG-01
+Accepted 27 December 2026 · Amended 28 December 2026 · D3a–D3b · ARCH-02–03, ARCH-05–06, ARCH-10, AG-01
+
+## Window opening
+
+Obtain durable GHQ confirmation of the [ordinary input cutoff](0050-player-recovery.md) before opening each window. Keep this operation separate from notification-only wake calls. A wake acknowledgment cannot satisfy the cutoff.
 
 ## Invocation
 
