@@ -11,10 +11,10 @@ Add migrations as zero-padded SQL files under `migrations/` and append their emb
 
 ## Verification
 
-Ordinary `go test ./...` exercises explicit settings, TLS policy and error redaction without a database. The tagged integration suite requires an existing disposable local TLS PostgreSQL service and a restricted non-superuser role with CREATEDB. Set `EAGLE_TEST_POSTGRES_DSN` to a PostgreSQL URL with a literal loopback address, explicit port, maintenance database, username, password and `sslmode=verify-full`. The test CA must verify the loopback IP. An optional `sslrootcert` points to its PEM file, with system roots used otherwise. Keep the value out of shell history and logs.
+Ordinary `go test ./...` exercises explicit settings, TLS policy and error redaction without a database. Use the repository's [local PostgreSQL Compose setup](../../../README.md#local-postgresql) to start the test service and run the tagged suite. To use another disposable local service, supply a restricted non-superuser role with CREATEDB and enable TLS. Set `EAGLE_TEST_POSTGRES_DSN` to a PostgreSQL URL with a literal loopback address, explicit port, maintenance database, username, password and `sslmode=verify-full`. The test CA must verify the loopback IP. An optional `sslrootcert` points to its PEM file, with system roots used otherwise. Keep the value out of shell history and logs.
 
 ```sh
 go test -tags=integration -count=1 ./internal/adjudicator/storage/...
 ```
 
-The suite creates two randomly named databases per run, exercises them concurrently, closes their sessions and pools and drops only the databases it created. The command fails if no DSN is configured. Live engine verification in the development Sprite requires an authorized disposable service. INV-07 compatibility remains open.
+The suite creates two randomly named databases per run, exercises them concurrently, closes their sessions and pools and drops only the databases it created. The command fails if no DSN is configured. The Compose setup covers the storage suite. Full campaign Compose compatibility remains open under INV-07.

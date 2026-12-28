@@ -30,10 +30,33 @@ generated assets.
 
 Each binary exits successfully and silently with no arguments. Keep local
 credentials in `.env`, `.env.local` or `.secrets/` if needed by later work.
-The future `compose.dev.yaml` will run a full local campaign in containers.
+`compose.dev.yaml` currently provides local PostgreSQL for adjudicator storage tests.
 The future operator `compose.yaml` will run the launcher for remote campaigns.
 Scenario-specific Compose generation remains open under
 [ADR-0031](docs/architecture/decisions/0031-local-development.md).
+
+### Local PostgreSQL
+
+Install Docker with Compose and OpenSSL 3. From the repository root:
+
+```sh
+scripts/dev-postgres.sh prepare
+docker compose -f compose.dev.yaml up -d --wait
+scripts/dev-postgres.sh test -race
+```
+
+Compose publishes PostgreSQL at `127.0.0.1:55432` and retains its data in a
+project-scoped volume. The preparation script creates a certificate for that
+loopback address and two random passwords in the ignored
+`.secrets/dev-postgres/` directory. Re-running preparation reuses those files.
+Keep them with the volume. The tests connect with certificate verification
+and a non-superuser role that can create disposable databases.
+
+Set `EAGLE_DEV_POSTGRES_PORT` for both Compose and the test script when the
+default port is occupied. For concurrent checkouts, use distinct ports and
+pass a different `-p` project name to each Compose command.
+Run `docker compose -f compose.dev.yaml down` to remove the container and
+network while keeping the volume.
 
 ### Repository layout
 
