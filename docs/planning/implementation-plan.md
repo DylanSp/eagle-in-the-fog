@@ -1,0 +1,45 @@
+# Implementation plan
+
+28 December 2026 · F3b.1, F3b.3 · PRE-01–05, MVP-01–04
+
+All tasks and slices are planned. F4 will set scope, time estimates, delivery milestones and contingencies. Reassess mechanical scope after the rules review. This plan does not start implementation.
+
+## Work alongside the rules review
+
+After Discussion F, prioritize DEV-01–04 alongside supervised [INV-08 and PRE-01](feasibility-investigations.md). Integrate DEV-01 first. Then run DEV-02, DEV-03 and DEV-04 in parallel with explicit file ownership. Review the foundations before delegating DEV-05–07 under the [development strategy](development-strategy.md).
+
+| ID | Depends on | Deliverable and initial verification | Decisions |
+|---|---|---|---|
+| DEV-01 | — | Go module, application entry points, repository layout, documented build, test and development conventions. Check clean builds and test commands. | ADR-0016, 0031–32 |
+| DEV-02 | DEV-01 | PostgreSQL and SQLite connections, migrations, transactions and isolated test databases. Verify rollback and isolation. | ADR-0023–24, INV-07 |
+| DEV-03 | DEV-01 | React, strict TypeScript, Vite, CSS Modules, development proxy and GHQ embedding. Verify component tests and production asset serving. | ADR-0048–49 |
+| DEV-04 | DEV-01 | Configuration, structured logs, versions, HTTP and error conventions. Verify separation of diagnostics and player data. | ADR-0015–16, 0047 |
+| DEV-05 | DEV-03 | Campaign controls, SVG viewport, staff and correspondence panels using fictional fixtures. Check state preservation across activities. | ADR-0048, 0051–53 |
+| DEV-06 | DEV-01, DEV-04 | Simulated inference provider, bounded task execution, prompt loading and tool registration. Test permission checks and failure paths. | ADR-0034, 0037, 0042–43 |
+| DEV-07 | DEV-02 | GHQ transcript, draft, assignment and approval persistence. Verify revision conflicts, recovery and authorization records. | ADR-0006–07, 0024, 0039, 0050 |
+
+Starting conventions are Go `cmd/` and `internal/`, a separate `frontend/`, Makefile, npm, pgx and pure-Go modernc.org/sqlite. Verify driver suitability and versions when preparing briefs. Pin selected dependencies. See the development strategy for test tooling.
+
+Keep fixture data replaceable. Exclude authoritative world models, final scenarios, mechanical actions and observations, actual resolution and timing, final prompts and tool inventories, live inference and deployment from these packages. Leave uncertain gameplay behavior open.
+
+## Specification dependencies
+
+1. Complete supervised INV-08 before the human-led PRE-01 review. Cover adaptation boundaries and foundational dependencies under PRE-02–03. Produce the mechanics matrix and other [required review outputs](../design/open-decisions-register.md).
+2. Use PRE-04 to classify retained, adapted, simplified and deferred rules. Define foundational state, geography, time, authority and action and observation contracts in `docs/rules/`. Revisit estimates, cut lines and tests.
+3. As those contracts stabilize, specify shared knowledge, tools, commander and staff workflows and prompts in `docs/agents/`. Add focused technical contracts under `docs/architecture/` where the ADRs need detail.
+4. Specify individual subsystems just ahead of implementation. Integrate across simulation, agents, player experience and infrastructure. Account for later requirements in the foundation even when detailed mechanics come later.
+
+## Provisional vertical slices
+
+These are integration targets. Work can overlap once dependencies are satisfied. The review may move basic traffic, contact or other prerequisites earlier. Define valid outcomes for all reachable cases in each playable scenario.
+
+| Slice | Demonstrable outcome | Evaluation focus |
+|---|---|---|
+| VS-01 · Interactive GHQ | Inspect contradictory fictional reports, consult staff, inspect evidence and map assessments, edit and approve a draft into the durable queue. Stop at the submission boundary. | Start with simulated replies. Evaluate real staff once representative tools exist and the exercise is authorized. |
+| VS-02 · Running campaign | Initialize a scenario, synchronize deterministic participants, pause, recover and replay. Verify a deployed Sprite campaign early, even with little world activity. | Persistence, barriers, concurrent work, failures, wake overhead and private connectivity. |
+| VS-03 · Operational command | Consult staff, dispatch by courier, advance time, have a subordinate interpret the order and march, receive a delayed report and update GHQ intelligence. Include extended formations, HQ movement and observations. | First playable operational loop. Review initiative, reporting and coordination. |
+| VS-04 · Uncertainty and endurance | Integrate reconnaissance, traffic, fatigue, morale, supply and reporting obligations. | Decisions under incomplete information and logistical constraints. |
+| VS-05 · Combat | Integrate contact, deployment, reinforcement, sector combat, disengagement and direct tactical control. | Tactical judgment, authority changes and simultaneous campaign activity. |
+| VS-06 · Complete campaign | Evaluate victory, integrate the selected historical showcase, balance and rehearse the demonstration. | Whole-campaign experience and demonstration reliability. |
+
+F4 and PRE-06 govern showcase selection and the submission floor. The full sequence is not a hackathon delivery commitment.

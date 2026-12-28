@@ -8,13 +8,21 @@ This project is an agent-driven Napoleonic operational wargame adapted from Flig
 
 - `docs/design/game-design-document.md`: established gameplay requirements.
 - `docs/design/open-decisions-register.md`: unresolved decisions and deferred features.
+- [Accepted architecture decisions](docs/architecture/decisions/) supplement the game design.
+- [Development strategy](docs/planning/development-strategy.md), [implementation plan](docs/planning/implementation-plan.md) and [investigations](docs/planning/feasibility-investigations.md) guide execution.
 
-### Planned documentation
+### Planned specifications
 
 - `docs/rules/` — simulation engine specification and detailed mechanical rules.
 - `docs/agents/` — agent system specification.
-- `docs/architecture/` — established technical decisions.
-- `docs/planning/` — implementation priorities and milestones.
+
+## Development workflow
+
+- Use the development Sprite by default. The primary session coordinates delegation, shared contracts, integration on main and authoritative documentation.
+- For delegated implementation, read the assigned task brief under `docs/planning/tasks/` and its referenced decisions. Work in the assigned Git worktree and branch. Respect file ownership and flag scope or contract conflicts.
+- Test and commit small changes on the task branch. Report commits, test results, gaps and blockers. The primary session reviews and runs combined deterministic regression tests before merging.
+- Do not autonomously provision or deploy infrastructure. INV-01–04 and INV-08 require close human supervision.
+- Use simulated inference by default. Obtain explicit human authorization for each real-model testing exercise, including after INV-08. Keep local analytical script execution simulated.
 
 ## Design decisions
 
