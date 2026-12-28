@@ -24,7 +24,9 @@ func (s *Store) Migrate(ctx context.Context) error {
 }
 
 func (s *Store) migrate(ctx context.Context, migrations []string) error {
-	return s.WithTx(ctx, func(tx pgx.Tx) error {
+	// Read each catalog statement from a fresh snapshot after acquiring
+	// the migration lock, even if the server defaults to stronger isolation.
+	return s.withTx(ctx, pgx.TxOptions{IsoLevel: pgx.ReadCommitted}, func(tx pgx.Tx) error {
 		// Reserve this database-local transaction lock for migrations only.
 		// It is released by commit or rollback.
 		if _, err := tx.Exec(ctx, "SELECT pg_advisory_xact_lock($1, $2)", int32(0x4541474c), int32(1)); err != nil {

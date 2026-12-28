@@ -112,8 +112,14 @@ func (s *Store) OpenDedicated(ctx context.Context) (*pgx.Conn, error) {
 
 // WithTx runs work once. The callback must use only the supplied transaction
 // for storage work and must leave commit and rollback to WithTx.
-func (s *Store) WithTx(ctx context.Context, work func(pgx.Tx) error) (err error) {
-	tx, err := s.pool.Begin(ctx)
+func (s *Store) WithTx(ctx context.Context, work func(pgx.Tx) error) error {
+	return s.withTx(ctx, pgx.TxOptions{}, func(tx pgx.Tx) error {
+		return safeError("postgresql: transaction callback failed", work(tx))
+	})
+}
+
+func (s *Store) withTx(ctx context.Context, options pgx.TxOptions, work func(pgx.Tx) error) (err error) {
+	tx, err := s.pool.BeginTx(ctx, options)
 	if err != nil {
 		return safeError("postgresql: begin transaction", err)
 	}
@@ -125,14 +131,10 @@ func (s *Store) WithTx(ctx context.Context, work func(pgx.Tx) error) (err error)
 		}
 	}()
 	if err := work(tx); err != nil {
-		switch err {
-		case ErrMigrationHistory, ErrNewerSchema:
-			return err
-		}
-		if _, safe := err.(operationError); safe {
-			return err
-		}
-		return safeError("postgresql: transaction callback failed", err)
+		return err
+	}
+	if err := ctx.Err(); err != nil {
+		return errors.Join(ErrCommit, err)
 	}
 	if err := tx.Commit(ctx); err != nil {
 		return errors.Join(ErrCommit, safeError("postgresql: transaction did not commit", err))

@@ -106,7 +106,13 @@ func (s *Store) Close() error {
 
 // WithTx runs work once. The callback owns its statements and rows and must
 // leave commit and rollback to WithTx.
-func (s *Store) WithTx(ctx context.Context, work func(*sql.Tx) error) (err error) {
+func (s *Store) WithTx(ctx context.Context, work func(*sql.Tx) error) error {
+	return s.withTx(ctx, func(tx *sql.Tx) error {
+		return safeError("sqlite: transaction callback failed", work(tx))
+	})
+}
+
+func (s *Store) withTx(ctx context.Context, work func(*sql.Tx) error) (err error) {
 	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
 		return safeError("sqlite: begin transaction", err)
@@ -117,14 +123,7 @@ func (s *Store) WithTx(ctx context.Context, work func(*sql.Tx) error) (err error
 		}
 	}()
 	if err := work(tx); err != nil {
-		switch err {
-		case ErrMigrationHistory, ErrNewerSchema, ErrRoleMismatch:
-			return err
-		}
-		if _, safe := err.(operationError); safe {
-			return err
-		}
-		return safeError("sqlite: transaction callback failed", err)
+		return err
 	}
 	if err := tx.Commit(); err != nil {
 		// database/sql can report ErrTxDone if its rollback won the race

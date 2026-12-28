@@ -35,7 +35,7 @@ func (s *Store) Migrate(ctx context.Context) error {
 }
 
 func (s *Store) migrate(ctx context.Context, common, ghq []string) error {
-	return s.WithTx(ctx, func(tx *sql.Tx) error {
+	return s.withTx(ctx, func(tx *sql.Tx) error {
 		hasCommon, err := historyExists(ctx, tx, commonHistory)
 		if err != nil {
 			return err
