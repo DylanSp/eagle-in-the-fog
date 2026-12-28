@@ -32,3 +32,13 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# Worktree-local credentials
+/.env.*
+!/.env.example
+/.secrets/
+
+# Build and frontend outputs
+/bin/
+/frontend/node_modules/
+/internal/ghq/web/dist/
