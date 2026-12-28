@@ -8,6 +8,6 @@ if (!root) throw new Error("Missing application root");
 
 createRoot(root).render(
   <StrictMode>
-    <App loadBulletin={() => "The bridge at Bellere is open to local traffic."} />
+    <App />
   </StrictMode>,
 );

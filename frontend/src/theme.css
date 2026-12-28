@@ -22,3 +22,34 @@ button, textarea {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
+
+button, input, select, textarea {
+  font: 0.875rem system-ui, sans-serif;
+}
+
+button, input, select, textarea {
+  border: 1px solid #a59b85;
+  border-radius: 4px;
+  background: #fffdf6;
+  color: #302b22;
+  padding: 4px 7px;
+}
+
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.56;
+  cursor: default;
+}
+
+button[aria-selected="true"], button[aria-pressed="true"] {
+  background: #d8e1d1;
+  border-color: #657861;
+}
