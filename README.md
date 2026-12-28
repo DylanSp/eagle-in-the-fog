@@ -15,8 +15,11 @@ One player commands an army with advice from a persistent AI chief of staff. Aut
 
 Use Go 1.27.4 and GNU Make. The foundation was verified on Linux amd64.
 Race detection also requires a supported Go platform and a C compiler.
-The native build uses the Go standard library and runs without Node,
-credentials or external services.
+For a packaged GHQ build or the full test suite, first run
+`npm --prefix frontend ci`. See the [frontend guide](frontend/README.md)
+for the tested Node and npm versions, proxy configuration and build details.
+For Go-only checks, run `go build ./...` and `make test-go` without Node or
+generated assets.
 
 | Command | Result |
 |---|---|
@@ -61,7 +64,7 @@ browser assets and keep private gameplay transport separate.
 
 Root `build`, `test` and `clean` are phony aggregates with `build-go`,
 `test-go` and `clean-go` prerequisites. `bin/ghq` rebuilds on every request
-and uses `GHQ_BUILD_FLAGS`, empty by default. The root Makefile optionally
+and uses `GHQ_BUILD_FLAGS`. The root Makefile optionally
 includes `frontend/tasks.mk` after the native target definitions so the
 fragment can extend aggregates, add `bin/ghq` prerequisites and append flags.
 Keep dependency lockfiles tracked.
