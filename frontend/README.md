@@ -1,9 +1,10 @@
 # GHQ browser development
 
-DEV-03 implements the application and packaging foundation from ADR-0048 and
-the player-side boundary from ADR-0049. The Bellere bulletin and field notes
-are disposable local examples. The app renders the bulletin as plain text and
-preserves the draft in React state during view changes.
+DEV-03 establishes the application and packaging foundation from ADR-0048
+and the player-side boundary from ADR-0049. DEV-05 adds the fictional Valmont
+and Bellere command workspace from ADR-0051 through ADR-0053. All fixture data
+lives in `src/fixtures.ts`. Fixture controls run locally and use explicit steps
+instead of wall-clock delays. Reloading resets the demonstration.
 
 ## Commands
 
@@ -62,7 +63,35 @@ CSS at `/assets/` using GET and HEAD. The untagged handler returns 404.
 There is no production Node runtime. GHQ's separate API mux owns `/api` and
 `/api/`, with versioned player endpoints under `/api/v1/`.
 
-DEV-05 can replace `src/App.tsx` while preserving the build and the packaging
-adapter. Keep transient input state above independently switching views.
-When adding local fonts or images to the production bundle, extend the
-static route's asset allowlist, MIME handling and tests with the new types.
+## Fictional workflow
+
+1. Locate Bellere Bridge with the map search or use the arrow and zoom keys
+   while the map has focus. Compare Moreau and Petit's reports and attach
+   either original to a message.
+2. Send a staff message and use **Complete fixture reply** to see the checked
+   example, including its assessment cutoff, references and illustration.
+   **Replace conversation** clears conversation illustrations and retains
+   any staff draft. End a pending consultation and use **Deliver late fixture
+   reply** to exercise rejection of that completion.
+3. Open **Review staff draft** or compose directly under **Correspondence**.
+   Inspect the exact recipient, contents and terms. A warning requires an
+   explicit override for the reviewed text. Editing a revisable approval
+   returns the dispatch to draft.
+4. Use **Advance one hour**, **Process fixture hour** and **Finish fixture
+   hour**. At 10:00 the urgent banner pauses play with a decision due. Dismiss
+   the banner and record the fixture decision before resuming explicitly.
+   At 12:00 acknowledge fixture recovery, then progress to completion at
+   14:00. The background survey expires at 10:00 independently of staff work.
+
+React renders the SVG map. D3 Selection and D3 Zoom (both 3.0.0) attach to
+its stable viewport, with type declarations at 3.0.11 and 3.0.8 respectively.
+Search and keyboard navigation use the same D3 behavior as mouse gestures.
+
+Future player projections will need permitted geography, surveyed routes and
+distances, current HQ disclosures, attributed intelligence with distinct
+described and receipt times, and illustration lifetimes. The desk also needs
+safe structured reference targets, transcript and assessment cutoffs, exact
+dispatch terms and rights, received evidence, assignment instructions and
+deadlines, and the permitted campaign phase and decisions. The fixture
+records are local presentation inputs. The existing Vite proxy and packaged
+asset routes stay in use.
