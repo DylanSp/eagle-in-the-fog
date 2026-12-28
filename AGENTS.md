@@ -24,6 +24,11 @@ This project is an agent-driven Napoleonic operational wargame adapted from Flig
 - Do not autonomously provision or deploy infrastructure. INV-01–04 and INV-08 require close human supervision.
 - Use simulated inference by default. Obtain explicit human authorization for each real-model testing exercise, including after INV-08. Keep local analytical script execution simulated.
 
+### Codex attribution
+
+- For commits Codex authors autonomously, add the `AI-Author: Codex` trailer with `git commit --trailer "AI-Author: Codex"`.
+- For pull requests Codex opens for its autonomous work, add `Authored by Codex` on its own line in the description.
+
 ## Design decisions
 
 Read the relevant specifications before implementing a feature. Flag conflicts between authoritative documents and seek clarification before relying on either interpretation.
