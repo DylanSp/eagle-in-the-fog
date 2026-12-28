@@ -1,0 +1,24 @@
+:root {
+  --page: #f4eee1;
+  --ink: #2d291f;
+  --accent: #4d3f2c;
+  --paper: #fffdf7;
+  --rule: #8b7a61;
+  --focus: #205d7a;
+  color: var(--ink);
+  background: var(--page);
+  font-family: Georgia, serif;
+}
+
+body {
+  margin: 0;
+}
+
+button, textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}

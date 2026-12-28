@@ -1,7 +1,11 @@
 package main
 
-import "net/http"
+import (
+	"net/http"
+
+	"github.com/DylanSp/eagle-in-the-fog/internal/ghq/web"
+)
 
 func playerAssets() http.Handler {
-	return http.NotFoundHandler()
+	return web.Handler()
 }

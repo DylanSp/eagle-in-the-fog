@@ -1,0 +1,29 @@
+.workspace {
+  max-width: 42rem;
+  margin: 5rem auto;
+  padding: 0 1.5rem;
+}
+
+.workspace button {
+  padding: .6rem .85rem;
+  color: var(--paper);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  cursor: pointer;
+}
+
+.editor {
+  display: grid;
+  gap: .5rem;
+  margin-top: 1.5rem;
+}
+
+.editor textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: .75rem;
+  resize: vertical;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
