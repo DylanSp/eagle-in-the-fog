@@ -58,7 +58,7 @@ func TestPrivateFilesAndRoleIsolation(t *testing.T) {
 	commander := openStore(t, commanderPath, Commander)
 	ghq := openStore(t, ghqPath, GHQ)
 	common := []string{commonBootstrapSQL, examplesSQL}
-	ghqMigrations := []string{ghqBootstrapSQL, "CREATE TABLE ghq_fixture (id INTEGER REFERENCES fixture(id))"}
+	ghqMigrations := []string{ghqBootstrapSQL, ghqRecordsSQL, "CREATE TABLE ghq_fixture (id INTEGER REFERENCES fixture(id))"}
 	for _, tc := range []struct {
 		store *Store
 		label string
@@ -135,7 +135,9 @@ func TestOpenRejectsUnsafeFilePaths(t *testing.T) {
 func TestMigrationRollbackAndRecovery(t *testing.T) {
 	ctx := t.Context()
 	store := openStore(t, filepath.Join(privateDir(t), "ghq.db"), GHQ)
-	if err := store.Migrate(ctx); err != nil {
+	// Start with the historical metadata-only schema so this test can
+	// replace the second migration with a deliberately faulty script.
+	if err := store.migrate(ctx, []string{commonBootstrapSQL}, []string{ghqBootstrapSQL}); err != nil {
 		t.Fatal(err)
 	}
 	common := []string{commonBootstrapSQL, examplesSQL}

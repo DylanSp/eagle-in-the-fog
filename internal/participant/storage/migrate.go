@@ -15,6 +15,9 @@ var commonBootstrapSQL string
 //go:embed migrations/ghq/001_history.sql
 var ghqBootstrapSQL string
 
+//go:embed migrations/ghq/002_records.sql
+var ghqRecordsSQL string
+
 var (
 	ErrMigrationHistory = errors.New("sqlite: inconsistent migration history")
 	ErrNewerSchema      = errors.New("sqlite: schema version is newer than this application")
@@ -31,7 +34,7 @@ const (
 // Migrate applies the common stream, followed by GHQ extensions where
 // applicable, in one immediate transaction.
 func (s *Store) Migrate(ctx context.Context) error {
-	return s.migrate(ctx, []string{commonBootstrapSQL}, []string{ghqBootstrapSQL})
+	return s.migrate(ctx, []string{commonBootstrapSQL}, []string{ghqBootstrapSQL, ghqRecordsSQL})
 }
 
 func (s *Store) migrate(ctx context.Context, common, ghq []string) error {
