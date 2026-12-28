@@ -68,7 +68,8 @@ type Provider interface {
 }
 
 type Session interface {
-	// Request advances trusted session state only on success.
+	// Request advances logical continuation only after a successful attempt.
+	// Scripted transport outcomes advance separately on each attempt.
 	Request(context.Context, Request) (Response, *Failure)
 }
 

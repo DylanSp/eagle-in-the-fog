@@ -58,9 +58,9 @@ correction codes so internal error details stay inside the handler.
 `Provider.NewSession(ctx) (Session, *Failure)` creates an independent cycle.
 `Session.Request(ctx, Request) (Response, *Failure)` accepts immutable request
 inputs supplied as fresh copies. The provider must honor cancellation and
-the output limit and advance trusted continuation only after a successful
-request. The simulator consumes scripted failure steps to let tests drive
-a deterministic sequence of retry attempts. Reapply prompts, evidence and
+the output limit and advance logical continuation only after a successful
+request. The simulator advances its separate transport-outcome cursor on
+each request attempt, including failures, so tests can script retry sequences. Reapply prompts, evidence and
 tool policy each request. Propagate supplied output usage and reject a
 response if reported output exceeds the limit. A last-turn response must
 contain validated final JSON before any allowed finalization tool runs.
