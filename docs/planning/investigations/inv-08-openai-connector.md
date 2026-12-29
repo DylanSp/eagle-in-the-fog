@@ -97,3 +97,30 @@ The operator then reported a successful `POST /v1/responses` request using `gpt-
 The operator also reported a successful valid Embeddings POST from the same discovered gateway using `text-embedding-3-small` with input `Hello world`. The operator reports Embeddings set to None on the intended restricted key. The reported scope list includes Responses read/write, Decisions write, Live read/write, and Models read, and does not include `model.request` or `api.model.request`. OpenAI's [RBAC guide](https://developers.openai.com/api/docs/guides/rbac) lists Embeddings under Model capabilities Request. The observed mismatch is unresolved. Verify the key associated with the successful request in provider-side telemetry if available, then seek provider clarification with sanitized request metadata if the expected key is confirmed. Until resolved, treat Embeddings as effectively available on the tested connector. Models read success is consistent with the reported Models read permission.
 
 The operator reported that usage data is delayed and cannot yet confirm key attribution. Defer that check and proceed with the next investigation stage when separately authorized. Carry forward the observed Embeddings access as an unresolved scope limitation. The current evidence does not satisfy a Responses-only grant or establish stored-response isolation. No architecture decision changed.
+
+## Stage 2 — Go Responses compatibility probe
+
+The operator initially selected probe preparation only, then authorized the eight-request run after granting the development Sprite connector access.
+
+[responses_probe.go](../../../experiments/inv-08/responses_probe.go) uses the Go standard library. Run it inside the authorized fixtures with the discovered local gateway and the corresponding `ghq` or `commander` argument. Start the two fixture runs together to exercise overlap and compare their diagnostics. Each role runs two chains sequentially. GHQ checks Terra low and Sol high. Commander checks Luna low and Sol medium.
+
+Each chain uses one stored response to request a synthetic, read-only function, then sends its result with the matching call ID and `previous_response_id`. The continuation requests strict JSON output and verifies the role-specific marker. Only the predecessor requests storage. Success requires all four chains to complete with their own markers. This measures functional chain separation and does not establish authorization boundaries for stored responses.
+
+The proposed exercise uses at most eight requests, with a 2,048-token output cap and no automatic retries. Estimated inference is below $0.25 at the previously reviewed Standard rates. The probe logs HTTP status, latency, quota hints, provider request IDs, and usage. Save only sanitized summaries. A deliberately incomplete response, missing predecessor, and interrupted tool exchange are separate checks. This sample cannot establish production latency or rate-limit headroom.
+
+Local verification passed compilation, a simulated two-request exchange, mismatched-marker rejection, and direct provider URL rejection. Fixtures and key configuration were left in place.
+
+### Live Go probe results — 2026-12-29
+
+Both probe processes ran concurrently from the development Sprite through its discovered gateway. The role arguments selected distinct fixtures and model settings, while the requests shared one Sprite identity. All eight requests returned HTTP 200, all four chains finished, and each continuation returned its own marker in strict structured output. The initial four responses were stored and contained only synthetic test material.
+
+| Model and effort | Tool / continuation latency | Input / output tokens across the chain |
+|---|---:|---:|
+| Luna low | 1.708 s / 0.789 s | 238 / 35 |
+| Terra low | 1.785 s / 1.422 s | 238 / 35 |
+| Sol medium | 1.299 s / 1.267 s | 261 / 35 |
+| Sol high | 1.164 s / 1.062 s | 261 / 45 |
+
+Sol high emitted one reasoning item and reported eight reasoning tokens, included in its output count. No cache hits or writes were reported. Total usage was 998 input and 150 output tokens, about $0.0023 at the reviewed Standard rates. All responses reported a 5,000 RPM limit. Luna reported 2 million TPM and Terra and Sol each reported 1 million TPM. These were returned header values, with no quota saturation test.
+
+This verifies overlapping independent chains through the Go adapter on one Sprite. Cross-Sprite ownership, a deliberately incomplete response, and recovery from unavailable predecessors and interrupted tool exchanges remain open. No connector access setting was changed by the probe.
