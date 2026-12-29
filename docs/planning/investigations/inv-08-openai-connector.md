@@ -124,3 +124,15 @@ Both probe processes ran concurrently from the development Sprite through its di
 Sol high emitted one reasoning item and reported eight reasoning tokens, included in its output count. No cache hits or writes were reported. Total usage was 998 input and 150 output tokens, about $0.0023 at the reviewed Standard rates. All responses reported a 5,000 RPM limit. Luna reported 2 million TPM and Terra and Sol each reported 1 million TPM. These were returned header values, with no quota saturation test.
 
 This verifies overlapping independent chains through the Go adapter on one Sprite. Cross-Sprite ownership, a deliberately incomplete response, and recovery from unavailable predecessors and interrupted tool exchanges remain open. No connector access setting was changed by the probe.
+
+## Simulated recovery
+
+[recovery_probe_test.go](../../../experiments/inv-08/recovery_probe_test.go) exercises the Go request path with an in-process HTTP transport and a temporary synthetic tool receipt. Run it from the repository root:
+
+```sh
+go test -v experiments/inv-08/responses_probe.go experiments/inv-08/recovery_probe_test.go
+```
+
+Both cases passed. The simulated gateway returned HTTP 404 for an unavailable predecessor in one case and a transport timeout after the tool effect in the other. In each case the original continuation failed, the fixture recovered the durable receipt, and a fresh gateway request succeeded using that receipt as local context. The test asserted one synthetic effect, two requests, and only the designated gateway as a destination. The transport performed no network I/O.
+
+The fixture models the effect and its receipt as one local record. It does not establish crash safety between a separate external effect and persistence, production retry policy, or the exact errors a live gateway returns. Recovery orchestration here is test-only. No live provider requests or infrastructure changes were made.
